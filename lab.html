@@ -1,0 +1,1953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Practice Workspace | Queryvello</title>
+
+<style>
+:root {
+  --navy: #10263a;
+  --teal: #098b7c;
+  --cream: #faf7f0;
+  --text: #203447;
+  --muted: #657789;
+  --line: #e0e7e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+button, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* HEADER */
+
+header {
+  background: var(--navy);
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #5ce0c3;
+}
+
+header nav {
+  display: flex;
+  gap: 22px;
+}
+
+header nav a {
+  color: #e5f0ed;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(115deg, #10263a, #176a68);
+  color: white;
+  padding: 48px 20px;
+}
+
+.hero-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  color: #85ebd6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.hero p {
+  max-width: 700px;
+  color: #dcefeb;
+  font-size: 16px;
+}
+
+.progress-summary {
+  display: flex;
+  justify-content: space-between;
+  max-width: 650px;
+  margin-top: 26px;
+  font-size: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.progress-track {
+  background: #ffffff38;
+  max-width: 650px;
+  height: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 11px;
+}
+
+#progressBar {
+  width: 0;
+  height: 100%;
+  background: #75e6c7;
+  transition: width .3s;
+}
+
+/* LAYOUT */
+
+main {
+  max-width: 1050px;
+  padding: 30px 18px 70px;
+  margin: auto;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 23px;
+  box-shadow: 0 4px 20px #10263a08;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.section-kicker {
+  text-transform: uppercase;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 24px;
+  color: #173d46;
+  margin: 0 0 10px;
+}
+
+h3 {
+  color: #173d46;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.mini-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* DATABASE */
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 22px 0 16px;
+}
+
+.tab {
+  background: #f3f7f5;
+  color: #315d56;
+  border: 1px solid #d6e5df;
+  border-radius: 9px;
+  padding: 10px 17px;
+  font-weight: 600;
+}
+
+.tab.active {
+  color: white;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.table-frame {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f4f7f5;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-height: 340px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: #f8faf9;
+  color: #274f4a;
+  font-size: 12px;
+  text-transform: none;
+  font-weight: 700;
+}
+
+th, td {
+  text-align: left;
+  border-bottom: 1px solid #ecf0ee;
+  padding: 12px 15px;
+  white-space: nowrap;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #f7faf8;
+}
+
+/* CHALLENGE LIST */
+
+.challenge-list {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.challenge-row {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 19px;
+  padding: 17px 20px;
+  background: white;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.challenge-row:last-child {
+  border-bottom: 0;
+}
+
+.challenge-row:hover {
+  background: #f7faf8;
+}
+
+.challenge-row.active {
+  background: #e9f6f1;
+  box-shadow: inset 4px 0 var(--teal);
+}
+
+.challenge-number {
+  color: #738b90;
+  font-size: 17px;
+  font-weight: 700;
+  min-width: 34px;
+}
+
+.challenge-row.active .challenge-number {
+  color: #077b6a;
+}
+
+.challenge-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.challenge-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #193c44;
+}
+
+.challenge-subtitle {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.challenge-state {
+  color: #6a7c7c;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.challenge-row.active .challenge-state {
+  color: #067d6c;
+  font-weight: 700;
+}
+
+/* WORKSPACE */
+
+.workspace-title {
+  font-size: 28px;
+  margin: 6px 0 18px;
+}
+
+.story {
+  color: #425d61;
+  font-size: 15px;
+  margin: 0 0 24px;
+}
+
+.task-box {
+  background: #f3f8f5;
+  border: 1px solid #e0ebe5;
+  border-radius: 11px;
+  padding: 20px;
+  margin-bottom: 27px;
+}
+
+.task-box h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.task-box p {
+  margin: 0 0 10px;
+}
+
+.editor-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.editor-head h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.editor-frame {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #10263a;
+  border: 1px solid #24465b;
+}
+
+.editor-top {
+  background: #1a3449;
+  padding: 10px 16px;
+  color: #b8d3d0;
+  font-size: 12px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 185px;
+  padding: 20px;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  background: #10263a;
+  color: #d5fff1;
+  font: 15px/1.8 Consolas, "Courier New", monospace;
+}
+
+textarea::placeholder {
+  color: #93acb5;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--teal);
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  color: white;
+  padding: 11px 18px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.btn:hover {
+  filter: brightness(.94);
+}
+
+.btn.secondary {
+  background: white;
+  color: #20685e;
+  border-color: #c8dcd5;
+}
+
+.btn.dark {
+  background: #17384c;
+  border-color: #17384c;
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.feedback {
+  padding: 15px 17px;
+  border-radius: 9px;
+  background: #f2f6f4;
+  color: #4d676b;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.feedback.success {
+  background: #e2f7ea;
+  color: #116b48;
+}
+
+.feedback.warning {
+  background: #fff2de;
+  color: #895b16;
+}
+
+.feedback.error {
+  background: #ffeded;
+  color: #a32c2c;
+}
+
+#hintBox {
+  display: none;
+  background: #fff6e9;
+  border-left: 3px solid #d0a05c;
+  border-radius: 8px;
+  margin-top: 15px;
+  padding: 15px;
+  color: #795724;
+  font-size: 14px;
+}
+
+/* SOLUTION: NO ICON */
+
+.solution-panel {
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+  padding-top: 23px;
+}
+
+.solution-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.solution-heading h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+#solutionContent {
+  display: none;
+  margin-top: 18px;
+}
+
+.solution-code {
+  background: #eef5f2;
+  border: 1px solid #dfebe4;
+  border-radius: 9px;
+  padding: 18px;
+  overflow-x: auto;
+  font: 14px/1.8 Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+.solution-explanation {
+  color: #526a65;
+  font-size: 14px;
+  margin-top: 13px;
+}
+
+/* RESULTS: NO ICON */
+
+.results-placeholder {
+  color: #6c7c83;
+  font-size: 14px;
+  padding: 18px;
+}
+
+#resultCount {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* COMPLETION */
+
+#completion {
+  display: none;
+  background: linear-gradient(120deg,#11283d,#165b58);
+  color: white;
+  border-radius: 16px;
+  padding: 32px;
+  margin-top: 25px;
+}
+
+#completion h2,
+#completion h3 {
+  color: white;
+}
+
+#completion p {
+  color: #e2f1ed;
+}
+
+.completion-stats {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 23px 0;
+}
+
+.completion-stat {
+  background: #ffffff15;
+  border: 1px solid #ffffff28;
+  padding: 15px 22px;
+  border-radius: 10px;
+}
+
+.completion-stat strong {
+  display: block;
+  font-size: 25px;
+}
+
+.premium {
+  border-top: 1px solid #ffffff30;
+  margin-top: 27px;
+  padding-top: 25px;
+}
+
+.price {
+  font-size: 35px;
+  font-weight: 800;
+  color: white;
+  margin: 15px 0 4px;
+}
+
+footer {
+  text-align: center;
+  color: #d8e8e4;
+  background: var(--navy);
+  padding: 25px;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header nav {
+    gap: 13px;
+  }
+
+  .hero {
+    padding: 37px 18px;
+  }
+
+  main {
+    padding: 20px 13px 50px;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+
+  .challenge-row {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .challenge-title {
+    font-size: 14px;
+  }
+
+  .challenge-state {
+    font-size: 11px;
+  }
+
+  .workspace-title {
+    font-size: 23px;
+  }
+
+  .btn {
+    padding: 10px 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="./index.html">
+    Query<span>vello</span>
+  </a>
+
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./basic-sql.html">SQL Queries</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="eyebrow">
+      Queryvello / FREE SQL PRACTICE
+    </div>
+
+    <h1>Practice SQL with Real Business Questions</h1>
+
+    <p>
+      Welcome to ShopSmart. Explore the database,
+      write SQL queries, and solve five practical
+      challenges at your own pace.
+    </p>
+
+    <div class="progress-summary">
+      <span id="progressText">
+        0 of 10 challenges completed
+      </span>
+
+      <span id="pointsText">
+        0 XP earned
+      </span>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressBar"></div>
+    </div>
+
+  </div>
+</section>
+
+<main>
+
+  <!-- STEP 1: DATABASE -->
+  <section class="panel" id="database">
+
+    <div class="section-kicker">
+      01 / Explore the database
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>ShopSmart Database</h2>
+        <p class="description">
+          Review the available tables before solving
+          the questions. Select a table to view its records.
+        </p>
+      </div>
+
+      <span class="mini-label">3 tables available</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-table="products">
+        products
+      </button>
+
+      <button class="tab" data-table="customers">
+        customers
+      </button>
+
+      <button class="tab" data-table="orders">
+        orders
+      </button>
+    </div>
+
+    <div class="table-frame">
+      <div class="table-heading">
+        <span id="tableName">products</span>
+        <span id="tableCount">8 records</span>
+      </div>
+
+      <div class="table-scroll" id="databaseTable"></div>
+    </div>
+
+    <p class="description">
+      Sample data is fictional and created
+      for SQL learning.
+    </p>
+
+  </section>
+
+  <!-- STEP 2: CHALLENGE LIST -->
+  <section class="panel">
+
+    <div class="section-kicker">
+      02 / Choose a challenge
+    </div>
+
+    <h2>Your 10 SQL Challenges</h2>
+
+    <p class="description">
+      Select a question to begin.
+      Each successfully completed challenge earns 100 XP.
+    </p>
+
+    <div class="challenge-list" id="challengeList"></div>
+
+  </section>
+
+  <!-- STEP 3: SQL WORKSPACE -->
+  <section class="panel" id="workspace">
+
+    <div class="section-head">
+      <div class="section-kicker">
+        03 / SQL Workspace
+      </div>
+
+      <span class="mini-label" id="challengeCounter">
+        Challenge 1 of 10
+      </span>
+    </div>
+
+    <h2 class="workspace-title" id="challengeTitle">
+      Loading challenge...
+    </h2>
+
+    <p class="story" id="challengeStory"></p>
+
+    <div class="task-box">
+      <h3>Your task</h3>
+
+      <p id="challengeQuestion"></p>
+
+      <span class="mini-label" id="requiredColumns"></span>
+    </div>
+
+    <div class="editor-head">
+      <h3>SQL Editor</h3>
+      <span class="mini-label">SQLite</span>
+    </div>
+
+    <div class="editor-frame">
+      <div class="editor-top">query.sql</div>
+
+      <textarea
+        id="sqlEditor"
+        spellcheck="false"
+        aria-label="Write your SQL query"
+        placeholder="-- Write your SQL query here"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="runButton" disabled>
+        Run SQL
+      </button>
+
+      <button class="btn dark" id="checkButton" disabled>
+        Check Answer
+      </button>
+
+      <button class="btn secondary" id="hintButton">
+        Get Hint
+      </button>
+
+      <button class="btn secondary" id="clearButton">
+        Clear
+      </button>
+    </div>
+
+    <div id="hintBox"></div>
+
+    <div id="feedback" class="feedback"
+         role="status" aria-live="polite">
+      Loading SQL engine...
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="nextButton"
+              style="display:none">
+        Next Challenge
+      </button>
+    </div>
+
+    <!-- SOLUTION: NO IMAGE OR ICON -->
+    <div class="solution-panel">
+
+      <div class="solution-heading">
+        <h3>Solution</h3>
+
+        <button class="btn secondary"
+                id="solutionButton">
+          View solution
+        </button>
+      </div>
+
+      <p class="description">
+        Try writing the query yourself first.
+        You can open the solution whenever
+        you need help.
+      </p>
+
+      <div id="solutionContent">
+
+        <pre class="solution-code"
+             id="solutionCode"></pre>
+
+        <p class="solution-explanation"
+           id="solutionExplanation"></p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STEP 4: QUERY RESULTS -->
+  <section class="panel">
+
+    <div class="section-kicker">
+      04 / Query output
+    </div>
+
+    <div class="section-head">
+      <h2>Query Results</h2>
+      <span id="resultCount"></span>
+    </div>
+
+    <div class="table-frame">
+      <div class="table-scroll"
+           id="resultTable">
+        <div class="results-placeholder">
+          Run your SQL query to view the results.
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- COMPLETION AND PREMIUM PREVIEW -->
+  <section id="completion">
+
+    <div class="eyebrow">
+      LEARNING MILESTONE COMPLETED
+    </div>
+
+    <h2>Congratulations, SQL Explorer!</h2>
+
+    <p>
+      You have successfully solved
+      all five ShopSmart SQL challenges.
+    </p>
+
+    <div class="completion-stats">
+      <div class="completion-stat">
+        <strong>10 / 10</strong>
+        <span>Challenges solved</span>
+      </div>
+
+      <div class="completion-stat">
+        <strong>1000 XP</strong>
+        <span>Points earned</span>
+      </div>
+    </div>
+
+    <p>
+      You've practised retrieving records,
+      filtering information and sorting results.
+    </p>
+
+    <div class="premium">
+
+      <h3>Ready to Continue Your SQL Journey?</h3>
+
+      <p>
+        Queryvello Premium is being developed
+        with more structured lessons and
+        real-world SQL exercises.
+      </p>
+
+      <p>
+        50 SQL learning lessons<br>
+        50 additional SQL practice labs<br>
+        Business scenarios and interview questions<br>
+        Guided solutions
+      </p>
+
+      <div class="price">₹499</div>
+
+      <p>
+        Planned premium price. Enrollment
+        and payments are not available yet.
+      </p>
+
+      <a href="./index.html" class="btn">
+        Explore Queryvello
+      </a>
+
+    </div>
+
+  </section>
+
+<!-- BACK TO HOMEPAGE -->
+<div style="text-align:center; margin:35px 0 10px;">
+  <a href="./index.html" class="btn secondary"
+     style="padding:14px 28px;">
+    ← Back to Homepage
+  </a>
+</div>
+
+</main>
+
+<footer>
+  <strong>Queryvello</strong>
+  <p>Learn SQL. Practice Queries. Master Interviews.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+
+<script>
+
+// SINGLE SOURCE OF SAMPLE DATA
+const sampleData = {
+
+  products: {
+    columns: [
+      "product_id",
+      "product_name",
+      "category",
+      "price",
+      "stock"
+    ],
+    rows: [
+      [1,"Wireless Mouse","Electronics",799,8],
+      [2,"Bluetooth Speaker","Electronics",2299,4],
+      [3,"USB-C Cable","Electronics",399,25],
+      [4,"Notebook","Stationery",149,6],
+      [5,"Travel Mug","Lifestyle",599,15],
+      [6,"Desk Lamp","Lifestyle",1299,3],
+      [7,"Backpack","Lifestyle",1799,10],
+      [8,"Pen Set","Stationery",249,40]
+    ]
+  },
+
+  customers: {
+    columns: [
+      "customer_id",
+      "customer_name",
+      "city"
+    ],
+    rows: [
+      [1,"Asha","Hyderabad"],
+      [2,"Rahul","Mumbai"],
+      [3,"Priya","Bengaluru"],
+      [4,"Arjun","Hyderabad"],
+      [5,"Neha","Chennai"],
+      [6,"Kabir","Pune"]
+    ]
+  },
+
+  orders: {
+    columns: [
+      "order_id",
+      "customer_id",
+      "product_id",
+      "quantity",
+      "status"
+    ],
+    rows: [
+      [101,1,2,1,"Delivered"],
+      [102,2,1,2,"Delivered"],
+      [103,1,6,1,"Pending"],
+      [104,3,4,3,"Delivered"],
+      [105,4,7,1,"Delivered"],
+      [106,5,2,2,"Delivered"],
+      [107,2,5,2,"Cancelled"],
+      [108,6,3,4,"Delivered"],
+      [109,4,1,1,"Pending"],
+      [110,3,6,1,"Delivered"],
+      [111,5,4,1,"Delivered"],
+      [112,1,1,1,"Delivered"],
+      [113,6,7,2,"Pending"],
+      [114,2,5,3,"Delivered"],
+      [115,3,8,2,"Cancelled"],
+      [116,4,3,1,"Delivered"],
+      [117,5,2,1,"Delivered"]
+    ]
+  }
+};
+
+// FIVE APPROVED CHALLENGES
+const challenges = [
+
+  {
+    title: "Explore the Store",
+    subtitle: "Display all products",
+    story:
+      "It's your first day at ShopSmart. " +
+      "The store manager asks you to review " +
+      "the complete product catalog.",
+    question:
+      "Display all products available in the store.",
+    output: "Required output: all columns from products",
+    hints: [
+      "Use SELECT to retrieve data from a table.",
+      "Try SELECT * FROM products."
+    ],
+    solution:
+      "SELECT *\nFROM products;",
+    explanation:
+      "SELECT retrieves information. " +
+      "The * symbol selects every column, " +
+      "and FROM products identifies the table.",
+    success:
+      "Excellent! You explored all 8 products."
+  },
+
+  {
+    title: "Find a Budget Gift",
+    subtitle: "Products below ₹500",
+    story:
+      "A student wants to buy a gift but " +
+      "has less than ₹500 to spend. " +
+      "Help find affordable products.",
+    question:
+      "Find products costing less than ₹500.",
+    output: "Required output: product_name, price",
+    hints: [
+      "Use the products table and filter using WHERE.",
+      "Use the condition WHERE price < 500."
+    ],
+    solution:
+      "SELECT product_name, price\n" +
+      "FROM products\n" +
+      "WHERE price < 500;",
+    explanation:
+      "WHERE filters the records. " +
+      "The condition price < 500 returns " +
+      "products whose prices are below ₹500.",
+    success:
+      "Great work! You found 3 affordable products."
+  },
+
+  {
+    title: "Hyderabad Customers",
+    subtitle: "Find customers by city",
+    story:
+      "ShopSmart is planning a customer event " +
+      "in Hyderabad. The event team needs " +
+      "a list of customers from that city.",
+    question:
+      "Find the names of customers living in Hyderabad.",
+    output: "Required output: customer_name",
+    hints: [
+      "Look at the customers table and its city column.",
+      "Use WHERE city = 'Hyderabad'."
+    ],
+    solution:
+      "SELECT customer_name\n" +
+      "FROM customers\n" +
+      "WHERE city = 'Hyderabad';",
+    explanation:
+      "The query selects only customer names " +
+      "for records where the city is Hyderabad.",
+    success:
+      "Well done! You found Asha and Arjun."
+  },
+
+  {
+    title: "Low Stock Alert",
+    subtitle: "Find products almost sold out",
+    story:
+      "The warehouse manager has noticed " +
+      "that some products are almost sold out. " +
+      "Help find which ones need attention.",
+    question:
+      "Find products with fewer than 5 items in stock.",
+    output: "Required output: product_name, stock",
+    hints: [
+      "Use the products table and the stock column.",
+      "Use WHERE stock < 5."
+    ],
+    solution:
+      "SELECT product_name, stock\n" +
+      "FROM products\n" +
+      "WHERE stock < 5;",
+    explanation:
+      "The query returns products whose " +
+      "stock value is below 5.",
+    success:
+      "Nice work! You identified 2 low-stock products."
+  },
+
+  {
+    title: "Top 3 Products",
+    subtitle: "Find the highest-priced products",
+    story:
+      "The ShopSmart manager wants to showcase " +
+      "the store's three most expensive products.",
+    question:
+      "Display the 3 highest-priced products, " +
+      "from highest price to lowest.",
+    output: "Required output: product_name, price",
+    hints: [
+      "Sort the products using ORDER BY price DESC.",
+      "Add LIMIT 3 to return only three products."
+    ],
+    solution:
+      "SELECT product_name, price\n" +
+      "FROM products\n" +
+      "ORDER BY price DESC\n" +
+      "LIMIT 3;",
+    explanation:
+      "ORDER BY price DESC sorts prices " +
+      "from highest to lowest. " +
+      "LIMIT 3 returns the first three results.",
+    success:
+      "Amazing! You found the 3 highest-priced products."
+  }
+
+];
+
+const $ = id => document.getElementById(id);
+
+let SQL;
+let current = 0;
+let initialized = false;
+let solutionVisible = false;
+
+const drafts = challenges.map(() => "");
+const hintSteps = challenges.map(() => 0);
+
+const storedProgress = (() => {
+  try {
+    const value = JSON.parse(
+      localStorage.getItem("Queryvello_easy_labs") || "[]"
+    );
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+})();
+
+const completed = challenges.map(
+  (_,i) => storedProgress[i] === true
+);
+
+// CREATE DATABASE
+function createDatabase() {
+  const db = new SQL.Database();
+
+  db.run(`
+    CREATE TABLE products (
+      product_id INTEGER PRIMARY KEY,
+      product_name TEXT,
+      category TEXT,
+      price INTEGER,
+      stock INTEGER
+    );
+
+    CREATE TABLE customers (
+      customer_id INTEGER PRIMARY KEY,
+      customer_name TEXT,
+      city TEXT
+    );
+
+    CREATE TABLE orders (
+      order_id INTEGER PRIMARY KEY,
+      customer_id INTEGER,
+      product_id INTEGER,
+      quantity INTEGER,
+      status TEXT
+    );
+  `);
+
+  ["products","customers","orders"].forEach(name => {
+
+    const data = sampleData[name];
+    const placeholders = data.columns.map(() => "?").join(",");
+
+    const statement = db.prepare(
+      "INSERT INTO " + name +
+      " VALUES (" + placeholders + ")"
+    );
+
+    try {
+      data.rows.forEach(row => statement.run(row));
+    } finally {
+      statement.free();
+    }
+  });
+
+  return db;
+}
+
+// RENDER TABLE
+function renderTable(target,columns,rows) {
+  const container = $(target);
+  container.replaceChildren();
+
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+
+  columns.forEach(column => {
+    const th = document.createElement("th");
+    th.textContent = column;
+    headerRow.appendChild(th);
+  });
+
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+
+  rows.forEach(row => {
+    const tr = document.createElement("tr");
+
+    row.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent =
+        value === null ? "NULL" : String(value);
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+}
+
+// SHOW DATABASE FIRST
+function showDatabase(name) {
+  const data = sampleData[name];
+  if (!data) return;
+
+  $("tableName").textContent = name;
+  $("tableCount").textContent =
+    data.rows.length + " records";
+
+  renderTable(
+    "databaseTable",
+    data.columns,
+    data.rows
+  );
+
+  document.querySelectorAll("[data-table]").forEach(
+    button => {
+      const active = button.dataset.table === name;
+      button.classList.toggle("active",active);
+      button.setAttribute("aria-pressed",String(active));
+    }
+  );
+}
+
+// CHALLENGE NAVIGATION
+function renderChallenges() {
+  const container = $("challengeList");
+  container.replaceChildren();
+
+  challenges.forEach((challenge,i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+
+    button.className =
+      "challenge-row" +
+      (current === i ? " active" : "");
+
+    button.setAttribute(
+      "aria-current",
+      current === i ? "step" : "false"
+    );
+
+    const number = document.createElement("span");
+    number.className = "challenge-number";
+    number.textContent =
+      String(i+1).padStart(2,"0");
+
+    const info = document.createElement("span");
+    info.className = "challenge-info";
+
+    const title = document.createElement("span");
+    title.className = "challenge-title";
+    title.textContent = challenge.title;
+
+    const subtitle = document.createElement("span");
+    subtitle.className = "challenge-subtitle";
+    subtitle.textContent = challenge.subtitle;
+
+    info.append(title,subtitle);
+
+    const state = document.createElement("span");
+    state.className = "challenge-state";
+
+    state.textContent = completed[i]
+      ? "Completed"
+      : current === i
+        ? "Selected"
+        : "Open";
+
+    button.append(number,info,state);
+
+    button.onclick = () => {
+      selectChallenge(i);
+
+      $("workspace").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    };
+
+    container.appendChild(button);
+  });
+}
+
+// SELECT CHALLENGE
+function selectChallenge(i) {
+  if (initialized) {
+    drafts[current] = $("sqlEditor").value;
+  }
+
+  current = i;
+  initialized = true;
+  solutionVisible = false;
+
+  const challenge = challenges[i];
+
+  $("challengeCounter").textContent =
+    "Challenge " + (i+1) + " of 5";
+
+  $("challengeTitle").textContent = challenge.title;
+  $("challengeStory").textContent = challenge.story;
+  $("challengeQuestion").textContent =
+    challenge.question;
+
+  $("requiredColumns").textContent =
+    challenge.output;
+
+  $("sqlEditor").value = drafts[i];
+
+  $("solutionContent").style.display = "none";
+  $("solutionButton").textContent = "View solution";
+
+  $("hintBox").style.display = "none";
+
+  $("resultTable").innerHTML =
+    '<div class="results-placeholder">' +
+    'Run your SQL query to view the results.' +
+    '</div>';
+
+  $("resultCount").textContent = "";
+
+  showFeedback(
+    completed[i]
+      ? "This challenge is already completed."
+      : "Write your SQL query and select Run SQL.",
+    completed[i] ? "success" : ""
+  );
+
+  updateNextButton();
+  renderChallenges();
+}
+
+// PROGRESS TRACKING
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      "Queryvello_easy_labs",
+      JSON.stringify(completed)
+    );
+  } catch {
+    // Lab works even without local storage.
+  }
+}
+
+function updateProgress() {
+  const count = completed.filter(Boolean).length;
+
+  $("progressText").textContent =
+    count + " of 5 challenges completed";
+
+  $("pointsText").textContent =
+    (count * 100) + " XP earned";
+
+  $("progressBar").style.width =
+    (count * 20) + "%";
+
+  $("completion").style.display =
+    count === 5 ? "block" : "none";
+
+  renderChallenges();
+}
+
+function updateNextButton() {
+  const allDone = completed.every(Boolean);
+
+  const showNext =
+    completed[current] &&
+    (current < challenges.length - 1 || allDone);
+
+  $("nextButton").style.display =
+    showNext ? "inline-block" : "none";
+
+  $("nextButton").textContent =
+    current === challenges.length - 1
+      ? "View Completion"
+      : "Next Challenge";
+}
+
+// SHOW FEEDBACK
+function showFeedback(message,type="") {
+  $("feedback").textContent = message;
+
+  $("feedback").className =
+    "feedback" + (type ? " " + type : "");
+}
+
+// RUN SQL AGAINST A FRESH DATABASE
+function executeSQL(query) {
+  const sql = query.trim();
+
+  if (!/^SELECT\b/i.test(sql)) {
+    throw new Error(
+      "Start your query with SELECT."
+    );
+  }
+
+  const withoutFinalSemicolon =
+    sql.replace(/;\s*$/,"");
+
+  if (withoutFinalSemicolon.includes(";")) {
+    throw new Error(
+      "Enter one SQL query at a time."
+    );
+  }
+
+  if (/\b(INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|ATTACH|DETACH|PRAGMA|REPLACE)\b/i.test(sql)) {
+    throw new Error(
+      "This practice area supports read-only SELECT queries."
+    );
+  }
+
+  const db = createDatabase();
+
+  try {
+    return db.exec(sql);
+  } finally {
+    db.close();
+  }
+}
+
+// DISPLAY SQL RESULTS
+function displayResults(data) {
+  if (!data.length) {
+    $("resultTable").textContent =
+      "No results returned.";
+    $("resultCount").textContent = "0 records";
+    return;
+  }
+
+  const result = data[0];
+
+  renderTable(
+    "resultTable",
+    result.columns,
+    result.values
+  );
+
+  $("resultCount").textContent =
+    result.values.length + " records";
+}
+
+// COMPARE ACTUAL RESULTS WITH EXPECTED RESULTS
+function normalize(data,keepOrder) {
+  if (!data.length) return "[]";
+
+  const columns = data[0].columns.map(
+    name => name.toLowerCase()
+  );
+
+  const rows = data[0].values.map(
+    row => JSON.stringify(row)
+  );
+
+  if (!keepOrder) {
+    rows.sort();
+  }
+
+  return JSON.stringify({columns,rows});
+}
+
+// RUN SQL
+function runQuery() {
+  try {
+    const data = executeSQL(
+      $("sqlEditor").value
+    );
+
+    displayResults(data);
+
+    showFeedback(
+      "Query executed successfully. " +
+      "Select Check Answer to validate your solution.",
+      "success"
+    );
+
+  } catch(error) {
+    showFeedback(
+      "SQL Error: " + error.message,
+      "error"
+    );
+  }
+}
+
+// CHECK ANSWER
+function checkAnswer() {
+  try {
+    const userResult = executeSQL(
+      $("sqlEditor").value
+    );
+
+    const expectedResult = executeSQL(
+      challenges[current].solution
+    );
+
+    displayResults(userResult);
+
+    const keepOrder = current === 4;
+
+    const correct =
+      normalize(userResult,keepOrder) ===
+      normalize(expectedResult,keepOrder);
+
+    if (correct) {
+
+      const firstCompletion = !completed[current];
+
+      completed[current] = true;
+      saveProgress();
+
+      showFeedback(
+        challenges[current].success +
+        (firstCompletion
+          ? " You earned 100 XP."
+          : " Challenge completed."),
+        "success"
+      );
+
+      updateProgress();
+      updateNextButton();
+
+    } else {
+      showFeedback(
+        "Not quite. Check your selected columns " +
+        "and filtering conditions, then try again. " +
+        "You can also use Get Hint.",
+        "warning"
+      );
+    }
+
+  } catch(error) {
+    showFeedback(
+      "SQL Error: " + error.message,
+      "error"
+    );
+  }
+}
+
+// HINT
+function showHint() {
+  const hints = challenges[current].hints;
+
+  const index = Math.min(
+    hintSteps[current],
+    hints.length - 1
+  );
+
+  $("hintBox").textContent =
+    hints[index];
+
+  $("hintBox").style.display = "block";
+
+  hintSteps[current] = Math.min(
+    hintSteps[current] + 1,
+    hints.length
+  );
+}
+
+// SOLUTION
+function toggleSolution() {
+  solutionVisible = !solutionVisible;
+
+  $("solutionContent").style.display =
+    solutionVisible ? "block" : "none";
+
+  $("solutionButton").textContent =
+    solutionVisible
+      ? "Hide solution"
+      : "View solution";
+
+  if (solutionVisible) {
+    $("solutionCode").textContent =
+      challenges[current].solution;
+
+    $("solutionExplanation").textContent =
+      challenges[current].explanation;
+  }
+}
+
+// BUTTON EVENTS
+$("runButton").onclick = runQuery;
+$("checkButton").onclick = checkAnswer;
+$("hintButton").onclick = showHint;
+$("solutionButton").onclick = toggleSolution;
+
+$("clearButton").onclick = () => {
+  $("sqlEditor").value = "";
+  drafts[current] = "";
+
+  showFeedback("SQL editor cleared.");
+
+  $("resultTable").textContent =
+    "Run your SQL query to view the results.";
+
+  $("resultCount").textContent = "";
+};
+
+$("nextButton").onclick = () => {
+  if (current < challenges.length - 1) {
+    selectChallenge(current + 1);
+
+    $("workspace").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } else {
+    $("completion").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+};
+
+$("sqlEditor").addEventListener("input",() => {
+  drafts[current] = $("sqlEditor").value;
+});
+
+document.querySelectorAll("[data-table]").forEach(
+  button => {
+    button.onclick = () => {
+      showDatabase(button.dataset.table);
+    };
+  }
+);
+
+// INITIAL PAGE CONTENT
+showDatabase("products");
+selectChallenge(0);
+updateProgress();
+
+// LOAD SQL ENGINE
+async function startSQL() {
+  try {
+    if (typeof initSqlJs !== "function") {
+      throw new Error("SQL engine unavailable");
+    }
+
+    SQL = await initSqlJs({
+      locateFile:file =>
+        "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/" +
+        file
+    });
+
+    $("runButton").disabled = false;
+    $("checkButton").disabled = false;
+
+    showFeedback(
+      "Database ready. Write your query to begin.",
+      "success"
+    );
+
+  } catch(error) {
+    showFeedback(
+      "Unable to load the SQL engine. " +
+      "Check your internet connection and refresh.",
+      "error"
+    );
+  }
+}
+
+startSQL();
+
+</script>
+  <!-- Queryvello FREE LABS: EXPAND FROM 5 TO 10 (v1) -->
+<script>
+/* Place this complete block after the existing labs JavaScript and before </body>. */
+(() => {
+  'use strict';
+  if (window.__QueryvelloFree10Loaded) return;
+  if (typeof challenges === 'undefined' || challenges.length !== 5 ||
+      typeof sampleData === 'undefined' || typeof completed === 'undefined') {
+    console.error('Queryvello: Expected the original five-lab page. No changes were applied.');
+    return;
+  }
+  window.__QueryvelloFree10Loaded = true;
+
+  // One new, independent business dataset for Level 2 (labs 06–10).
+  sampleData.movie_bookings = {
+    columns: ['booking_id','movie_title','language','show_time','ticket_price','tickets_booked','status'],
+    rows: [
+      [201,'Love in Hyderabad','Telugu','18:30',220,3,'Confirmed'],
+      [202,'Midnight Chase','Hindi','21:00',250,2,'Confirmed'],
+      [203,'The Hidden Planet','English','16:00',320,4,'Confirmed'],
+      [204,'Love in Hyderabad','Telugu','20:00',240,5,'Confirmed'],
+      [205,'City Lights','Telugu','14:00',180,2,'Confirmed'],
+      [206,'River of Dreams','Hindi','19:30',200,3,'Cancelled'],
+      [207,'Midnight Chase','Hindi','17:30',230,4,'Confirmed'],
+      [208,'The Hidden Planet','English','19:00',350,2,'Confirmed'],
+      [209,'Love Beyond Time','Hindi','18:15',210,2,'Confirmed'],
+      [210,'City Lights','Telugu','20:30',200,4,'Confirmed'],
+      [211,'Love Beyond Time','Hindi','13:00',190,3,'Confirmed'],
+      [212,'River of Dreams','Hindi','20:15',220,3,'Confirmed']
+    ]
+  };
+
+  challenges.push(
+    {
+      title: 'Find Evening Telugu Movies',
+      subtitle: 'AND · multiple conditions',
+      story: 'CineWave is preparing a list of evening Telugu shows for its booking desk.',
+      question: 'Find confirmed Telugu movie bookings with showtimes at or after 18:00 (6 PM).',
+      output: 'Required output: movie_title, show_time, tickets_booked',
+      hints: ['Filter language, status and show_time together using AND.',
+              "Try language = 'Telugu' AND status = 'Confirmed' AND show_time >= '18:00'."],
+      solution: "SELECT movie_title, show_time, tickets_booked\nFROM movie_bookings\nWHERE language = 'Telugu'\n  AND status = 'Confirmed'\n  AND show_time >= '18:00';",
+      explanation: 'All three conditions must match. Times in HH:MM format can be compared as text when they include leading zeros.',
+      success: 'Excellent! You found the confirmed evening Telugu bookings.'
+    },
+    {
+      title: 'Find Affordable Movie Tickets',
+      subtitle: 'BETWEEN · filter a price range',
+      story: 'A customer wants a movie ticket between ₹180 and ₹250, inclusive.',
+      question: 'Find confirmed bookings with ticket prices from ₹180 through ₹250.',
+      output: 'Required output: booking_id, movie_title, ticket_price',
+      hints: ['Use BETWEEN to include both price limits.',
+              "Use status = 'Confirmed' AND ticket_price BETWEEN 180 AND 250."],
+      solution: "SELECT booking_id, movie_title, ticket_price\nFROM movie_bookings\nWHERE status = 'Confirmed'\n  AND ticket_price BETWEEN 180 AND 250;",
+      explanation: 'BETWEEN includes both endpoints. The status filter removes cancelled bookings.',
+      success: 'Great work! You found the affordable confirmed bookings.'
+    },
+    {
+      title: 'Search Movies by Name',
+      subtitle: 'LIKE + DISTINCT · text matching',
+      story: 'A viewer remembers that a movie title contains the word Love but cannot remember the full name.',
+      question: 'Show each unique movie title containing Love, with no repeats.',
+      output: 'Required output: movie_title',
+      hints: ["Use LIKE '%Love%' to find the word anywhere in the title.",
+              'Add DISTINCT to avoid duplicate movie titles.'],
+      solution: "SELECT DISTINCT movie_title\nFROM movie_bookings\nWHERE movie_title LIKE '%Love%';",
+      explanation: 'LIKE matches the title pattern; DISTINCT removes repeated movie titles across multiple bookings.',
+      success: 'Nice work! You found two different movies containing Love.'
+    },
+    {
+      title: 'Calculate Revenue for Each Movie',
+      subtitle: 'SUM + GROUP BY · sales reporting',
+      story: 'CineWave managers want to compare how much money each movie has earned from confirmed tickets.',
+      question: 'For each movie, total the revenue from confirmed bookings only. Revenue = ticket_price × tickets_booked.',
+      output: 'Required output: movie_title, total_revenue',
+      hints: ['Calculate ticket_price * tickets_booked for every booking.',
+              "Use SUM(ticket_price * tickets_booked), WHERE status = 'Confirmed', and GROUP BY movie_title."],
+      solution: "SELECT movie_title,\n       SUM(ticket_price * tickets_booked) AS total_revenue\nFROM movie_bookings\nWHERE status = 'Confirmed'\nGROUP BY movie_title;",
+      explanation: 'GROUP BY creates one result per movie, and SUM adds the revenue from all its confirmed bookings.',
+      success: 'Excellent! You calculated confirmed ticket revenue by movie.'
+    },
+    {
+      title: 'Identify the Most Popular Movies',
+      subtitle: 'GROUP BY + HAVING + ORDER BY',
+      story: 'The cinema wants a ranking of movies with strong ticket demand.',
+      question: 'Find movies with at least 6 confirmed tickets booked in total. Show the most popular first, with alphabetical titles breaking ties.',
+      output: 'Required output: movie_title, total_tickets',
+      hints: ['SUM tickets_booked for each movie and exclude cancelled bookings.',
+              'Use HAVING SUM(tickets_booked) >= 6 and ORDER BY total_tickets DESC, movie_title ASC.'],
+      solution: "SELECT movie_title,\n       SUM(tickets_booked) AS total_tickets\nFROM movie_bookings\nWHERE status = 'Confirmed'\nGROUP BY movie_title\nHAVING SUM(tickets_booked) >= 6\nORDER BY total_tickets DESC, movie_title ASC;",
+      explanation: 'WHERE removes cancelled bookings, GROUP BY combines bookings per movie, HAVING filters groups, and ORDER BY ranks the results.',
+      success: 'Outstanding! You ranked the most popular movies.'
+    }
+  );
+
+  // Existing first-five completion flags and XP remain unchanged.
+  // The original page reads all saved flags but initially creates only five entries.
+  // Restore saved completion for labs 06–10 as well when the student returns.
+  while (completed.length < challenges.length) {
+    completed.push(storedProgress[completed.length] === true);
+  }
+  while (drafts.length < challenges.length) drafts.push('');
+  while (hintSteps.length < challenges.length) hintSteps.push(0);
+
+  // Keep ShopSmart and CineWave databases separate when students run SQL.
+  const originalCreateDatabase = createDatabase;
+  createDatabase = function() {
+    if (current < 5) return originalCreateDatabase();
+    const db = new SQL.Database();
+    try {
+      db.run(`CREATE TABLE movie_bookings (
+        booking_id INTEGER PRIMARY KEY,
+        movie_title TEXT,
+        language TEXT,
+        show_time TEXT,
+        ticket_price INTEGER,
+        tickets_booked INTEGER,
+        status TEXT
+      );`);
+      const statement = db.prepare('INSERT INTO movie_bookings VALUES (?,?,?,?,?,?,?)');
+      try {
+        for (const record of sampleData.movie_bookings.rows) statement.run(record);
+      } finally { statement.free(); }
+      return db;
+    } catch (error) { db.close(); throw error; }
+  };
+
+  // Add a new dataset tab without removing the original three.
+  const tabs = document.querySelector('#database .tabs');
+  const movieTab = document.createElement('button');
+  movieTab.type = 'button';
+  movieTab.className = 'tab';
+  movieTab.dataset.table = 'movie_bookings';
+  movieTab.textContent = 'movie_bookings';
+  movieTab.onclick = () => showDatabase('movie_bookings');
+  tabs.appendChild(movieTab);
+
+  const originalSelectChallenge = selectChallenge;
+  selectChallenge = function(i) {
+    originalSelectChallenge(i);
+    const cinema = i >= 5;
+    for (const button of tabs.querySelectorAll('[data-table]')) {
+      button.hidden = cinema ? button.dataset.table !== 'movie_bookings'
+                             : button.dataset.table === 'movie_bookings';
+    }
+    document.querySelector('#database h2').textContent =
+      cinema ? 'CineWave Movie Bookings Database' : 'ShopSmart Database';
+    document.querySelector('#database .mini-label').textContent =
+      cinema ? '1 table available' : '3 tables available';
+    showDatabase(cinema ? 'movie_bookings' : 'products');
+    $('challengeCounter').textContent = 'Challenge ' + (i + 1) + ' of ' + challenges.length;
+  };
+
+  // Keep the original Check Answer behavior, including 100 XP per correct answer.
+  // Require the requested ordering for both ordered challenges, #5 and #10.
+  checkAnswer = function() {
+    try {
+      const actual = executeSQL($('sqlEditor').value);
+      const expected = executeSQL(challenges[current].solution);
+      displayResults(actual);
+      const ordered = current === 4 || current === 9;
+      if (normalize(actual,ordered) === normalize(expected,ordered)) {
+        const first = !completed[current];
+        completed[current] = true;
+        saveProgress();
+        showFeedback(challenges[current].success +
+          (first ? ' You earned 100 XP.' : ' Challenge completed.'), 'success');
+        updateProgress();
+        updateNextButton();
+      } else {
+        showFeedback('Not quite. Check the requested columns, filters and values, then try again. You can also use Get Hint.', 'warning');
+      }
+    } catch (error) { showFeedback('SQL Error: ' + error.message, 'error'); }
+  };
+  $('checkButton').onclick = checkAnswer;
+
+  updateProgress = function() {
+    const done = completed.filter(Boolean).length;
+    $('progressText').textContent = done + ' of ' + challenges.length + ' challenges completed';
+    $('pointsText').textContent = (done * 100) + ' XP earned';
+    $('progressBar').style.width = (100 * done / challenges.length) + '%';
+    $('completion').style.display = done === challenges.length ? 'block' : 'none';
+    renderChallenges();
+  };
+
+  // All visible page labels reflect the ten-lab offering.
+  document.querySelector('.hero .hero-inner > p').textContent =
+    'Explore two business scenarios: ShopSmart and CineWave. Write SQL, check your answers and complete 10 free hands-on challenges.';
+  document.querySelector('#challengeList').closest('.panel').querySelector('h2').textContent =
+    'Your 10 SQL Challenges';
+  const completion = $('completion');
+  completion.querySelector('p').textContent =
+    'You have successfully completed all 10 ShopSmart and CineWave SQL challenges.';
+  const stats = completion.querySelectorAll('.completion-stat strong');
+  if (stats[0]) stats[0].textContent = '10 / 10';
+  if (stats[1]) stats[1].textContent = '1000 XP';
+  const completionIntro = completion.querySelector('.completion-stats + p');
+  if (completionIntro) completionIntro.textContent =
+    'You practised filtering, pattern matching, sorting, aggregations and business reporting across two datasets.';
+
+  selectChallenge(current);
+  updateProgress();
+})();
+</script>
+<!-- END Queryvello FREE 10 LABS UPGRADE -->
+
+</body>
+</html>

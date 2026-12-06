@@ -1,0 +1,1232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Basic SQL Queries | Queryvello</title>
+
+<style>
+:root {
+  --navy: #10263a;
+  --teal: #098b7c;
+  --cream: #faf5e9;
+  --text: #203447;
+  --muted: #607183;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  background: var(--navy);
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  color: white;
+  font-size: 27px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #54e0bd;
+}
+
+.back-link {
+  color: #e1eeea;
+  text-decoration: none;
+}
+
+.hero {
+  background: linear-gradient(120deg, #10263a, #176b69);
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.eyebrow {
+  color: #83f0d7;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #e4f2ef;
+  font-size: 17px;
+  max-width: 730px;
+  margin: auto;
+}
+
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 35px 20px 70px;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  margin: 22px 0;
+  border-radius: 16px;
+  border: 1px solid #e9e0d2;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.card h2 {
+  color: #123d46;
+  margin-top: 0;
+}
+
+.card p {
+  color: #536679;
+}
+
+.label {
+  display: inline-block;
+  background: #e2f6ee;
+  color: #087763;
+  border-radius: 25px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid #dce5e6;
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: #e5f4ef;
+  color: #174f48;
+}
+
+tr:nth-child(even) {
+  background: #fafcfb;
+}
+
+/* Clickable query cards */
+.query-card {
+  background: white;
+  margin: 18px 0;
+  border-radius: 16px;
+  border: 1px solid #e3e6e2;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+
+.query-card summary {
+  padding: 23px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.query-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.query-card summary:hover {
+  background: #f4faf7;
+}
+
+.number {
+  background: #e2f6ee;
+  color: #087763;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 13px;
+  border-radius: 11px;
+  min-width: 54px;
+  text-align: center;
+}
+
+.query-heading {
+  flex: 1;
+}
+
+.query-heading h3 {
+  margin: 0 0 5px;
+  color: #173d49;
+  font-size: 20px;
+}
+
+.query-heading p {
+  margin: 0;
+  color: #617286;
+  font-size: 14px;
+}
+
+.arrow {
+  color: var(--teal);
+  font-size: 22px;
+  transition: transform .2s;
+}
+
+.query-card[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.query-content {
+  border-top: 1px solid #e8eeec;
+  padding: 25px;
+}
+
+.query-content h4 {
+  color: #135b55;
+  margin: 22px 0 10px;
+  font-size: 17px;
+}
+
+.query-content h4:first-child {
+  margin-top: 0;
+}
+
+.sql-box {
+  background: #11263b;
+  border-radius: 12px;
+  padding: 20px;
+  overflow-x: auto;
+  color: #d9fff4;
+}
+
+.sql-box pre {
+  margin: 0;
+  font: 15px/1.7 Consolas, monospace;
+}
+
+.explanation {
+  background: #eff8f4;
+  padding: 18px;
+  border-left: 4px solid #098b7c;
+  border-radius: 9px;
+  color: #315b58;
+}
+
+.note {
+  background: #fff7e8;
+  border-left: 4px solid #c18d42;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+
+.button {
+  display: inline-block;
+  background: var(--teal);
+  color: white;
+  padding: 13px 21px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 8px 8px 0 0;
+}
+
+.button:hover {
+  background: #087466;
+}
+
+.takeaway {
+  background: linear-gradient(120deg, #075d58, #118577);
+  color: white;
+  padding: 30px;
+  border-radius: 17px;
+  margin: 35px 0;
+}
+
+.takeaway p {
+  color: #e6f8f3;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+@media(max-width:600px) {
+  main {
+    padding: 22px 13px 45px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .query-card summary {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .query-heading h3 {
+    font-size: 17px;
+  }
+
+  .query-content {
+    padding: 18px;
+  }
+
+  .number {
+    min-width: 42px;
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .hero {
+    padding: 45px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="./index.html">
+    Query<span>vello</span>
+  </a>
+
+  <a class="back-link" href="./index.html">
+    ← Homepage
+  </a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">
+    Queryvello · FREE SQL LEARNING
+  </div>
+
+  <h1>20 Essential SQL Queries</h1>
+
+  <p>
+    Learn SQL through practical questions,
+    real query examples, simple explanations
+    and expected results.
+  </p>
+</section>
+
+<main>
+
+  <!-- DATASET -->
+  <section class="card">
+    <span class="label">LEVEL 1 · EMPLOYEE DATABASE</span>
+
+    <h2>Meet Your Employee Database</h2>
+
+    <p>
+      We will use the following sample
+      employee records to understand SQL.
+    </p>
+
+    <p>
+      Click any query below to see
+      how SQL works with this information.
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>emp_id</th>
+            <th>emp_name</th>
+            <th>department</th>
+            <th>salary</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>1</td><td>Ravi</td>
+            <td>IT</td><td>60000</td>
+          </tr>
+
+          <tr>
+            <td>2</td><td>Priya</td>
+            <td>HR</td><td>45000</td>
+          </tr>
+
+          <tr>
+            <td>3</td><td>Arjun</td>
+            <td>IT</td><td>75000</td>
+          </tr>
+
+          <tr>
+            <td>4</td><td>Sneha</td>
+            <td>Finance</td><td>50000</td>
+          </tr>
+
+          <tr>
+            <td>5</td><td>Kiran</td>
+            <td>IT</td><td>60000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      These are fictional employee records
+      created for SQL learning.
+    </div>
+  </section>
+
+  <section>
+    <h2>Level 1 — Explore Your First 10 SQL Queries</h2>
+    <p>
+      Select a question to reveal
+      its SQL statement, explanation
+      and expected result.
+    </p>
+  </section>
+
+  <!-- QUERY 1 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">01</span>
+
+      <div class="query-heading">
+        <h3>SELECT — Retrieve Records</h3>
+        <p>Display all employee details.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>How can we retrieve every employee record?</p>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT *
+FROM employees;</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        SELECT retrieves information.
+        The * symbol represents all columns.
+        FROM specifies which table to read.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>All five employee records are returned.</p>
+
+    </div>
+  </details>
+
+  <!-- QUERY 2 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">02</span>
+
+      <div class="query-heading">
+        <h3>WHERE — Filter Records</h3>
+        <p>Find employees in the IT department.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>Which employees work in IT?</p>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT *
+FROM employees
+WHERE department = 'IT';</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        WHERE filters records according
+        to a condition. Only employees
+        whose department is IT are returned.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>Ravi, Arjun and Kiran.</p>
+
+    </div>
+  </details>
+
+  <!-- QUERY 3 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">03</span>
+
+      <div class="query-heading">
+        <h3>DISTINCT — Unique Values</h3>
+        <p>Find all different departments.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>Which departments exist in the company?</p>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT DISTINCT department
+FROM employees;</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        DISTINCT eliminates repeated
+        values from the query result.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>IT, HR and Finance.</p>
+
+    </div>
+  </details>
+
+  <!-- QUERY 4 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">04</span>
+
+      <div class="query-heading">
+        <h3>ORDER BY — Sort Results</h3>
+        <p>Display salaries from highest to lowest.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>Who earns the highest salary?</p>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT emp_name, salary
+FROM employees
+ORDER BY salary DESC;</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        ORDER BY sorts query results.
+        DESC means descending order,
+        from highest to lowest.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>
+        Arjun — 75000,
+        Ravi and Kiran — 60000,
+        Sneha — 50000,
+        Priya — 45000.
+      </p>
+
+      <p>
+        Ravi and Kiran have equal salaries,
+        so their relative order is not guaranteed.
+      </p>
+
+    </div>
+  </details>
+
+  <!-- QUERY 5 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">05</span>
+
+      <div class="query-heading">
+        <h3>AND — Multiple Conditions</h3>
+        <p>Find IT employees earning above 60000.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>
+        Which IT employees earn
+        more than ₹60,000?
+      </p>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT emp_name, salary
+FROM employees
+WHERE department = 'IT'
+AND salary > 60000;</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        AND combines multiple conditions.
+        Both conditions must be satisfied.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>Arjun — 75000.</p>
+
+    </div>
+  </details>
+
+  <!-- QUERY 6 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">06</span>
+
+      <div class="query-heading">
+        <h3>COUNT — Count Records</h3>
+        <p>Find the total number of employees.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>How many employees are in the company?</p>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT COUNT(*) AS total_employees
+FROM employees;</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        COUNT(*) counts the number of rows.
+        AS gives the result column a name.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>total_employees = 5</p>
+
+    </div>
+  </details>
+
+  <!-- QUERY 7 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">07</span>
+
+      <div class="query-heading">
+        <h3>GROUP BY — Summarize Records</h3>
+        <p>Count employees in each department.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>
+        How many employees work
+        in each department?
+      </p>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT department,
+       COUNT(*) AS employee_count
+FROM employees
+GROUP BY department;</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        GROUP BY groups records based
+        on department. COUNT(*) then
+        counts the rows in each group.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>IT = 3, HR = 1, Finance = 1.</p>
+
+    </div>
+  </details>
+
+  <!-- QUERY 8 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">08</span>
+
+      <div class="query-heading">
+        <h3>HAVING — Filter Groups</h3>
+        <p>Find departments with more than 2 employees.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>
+        Which departments contain
+        more than two employees?
+      </p>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT department,
+       COUNT(*) AS employee_count
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 2;</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        HAVING filters groups after
+        GROUP BY has summarized the data.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>IT — 3 employees.</p>
+
+    </div>
+  </details>
+
+  <!-- QUERY 9 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">09</span>
+
+      <div class="query-heading">
+        <h3>INNER JOIN — Combine Tables</h3>
+        <p>Find each employee's office location.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>
+        How can we display employees
+        with their department locations?
+      </p>
+
+      <h4>Additional Departments Table</h4>
+
+      <div class="table-scroll">
+        <table>
+          <tr>
+            <th>department</th>
+            <th>location</th>
+          </tr>
+          <tr><td>IT</td><td>Hyderabad</td></tr>
+          <tr><td>HR</td><td>Mumbai</td></tr>
+          <tr><td>Finance</td><td>Bengaluru</td></tr>
+        </table>
+      </div>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT e.emp_name,
+       e.department,
+       d.location
+FROM employees e
+INNER JOIN departments d
+ON e.department = d.department;</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        INNER JOIN combines matching
+        records from two tables.
+        Here, department is the
+        common matching column.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>
+        Ravi — Hyderabad<br>
+        Priya — Mumbai<br>
+        Arjun — Hyderabad<br>
+        Sneha — Bengaluru<br>
+        Kiran — Hyderabad
+      </p>
+
+      <div class="note">
+        This query requires an additional
+        departments table. It is a learning
+        example and is not yet supported
+        by the free SQL lab challenges.
+      </div>
+
+    </div>
+  </details>
+
+  <!-- QUERY 10 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">10</span>
+
+      <div class="query-heading">
+        <h3>Subquery — Second-Highest Salary</h3>
+        <p>Find the second-highest distinct salary.</p>
+      </div>
+
+      <span class="arrow">⌄</span>
+    </summary>
+
+    <div class="query-content">
+
+      <h4>Business Question</h4>
+      <p>
+        What is the second-highest
+        distinct salary in the company?
+      </p>
+
+      <h4>SQL Query</h4>
+
+      <div class="sql-box">
+<pre>SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM employees
+);</pre>
+      </div>
+
+      <h4>Explanation</h4>
+      <div class="explanation">
+        The inner query finds the
+        highest salary.
+
+        The outer query finds the
+        maximum salary below it.
+      </div>
+
+      <h4>Expected Result</h4>
+      <p>second_highest_salary = 60000</p>
+
+    </div>
+  </details>
+  <!-- LEVEL 2 START: ADDITIONAL TEN SQL QUERIES -->
+  <section class="card" id="sql-level-2">
+    <span class="label">LEVEL 2 · BEGINNER TO INTERMEDIATE</span>
+    <h2>ShopKart Orders Database — Questions 11–20</h2>
+    <p>Now imagine you're a data analyst for a shopping company. Use a new, fictional orders table to practise more advanced filtering, missing values, business calculations and reporting.</p>
+    <p>All amounts are in Indian rupees (₹). Dates are stored as YYYY-MM-DD. A <strong>NULL</strong> coupon code means no coupon was used.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>order_id</th><th>customer_name</th><th>city</th><th>category</th><th>amount</th><th>order_date</th><th>status</th><th>coupon_code</th></tr></thead>
+        <tbody>
+          <tr><td>1001</td><td>Asha</td><td>Hyderabad</td><td>Electronics</td><td>₹12,999</td><td>2026-09-02</td><td>Delivered</td><td>FEST10</td></tr>
+          <tr><td>1002</td><td>Ravi</td><td>Chennai</td><td>Fashion</td><td>₹1,899</td><td>2026-09-04</td><td>Delivered</td><td>NULL</td></tr>
+          <tr><td>1003</td><td>Meera</td><td>Hyderabad</td><td>Grocery</td><td>₹850</td><td>2026-09-05</td><td>Delivered</td><td>SAVE5</td></tr>
+          <tr><td>1004</td><td>Kabir</td><td>Bengaluru</td><td>Electronics</td><td>₹7,999</td><td>2026-09-07</td><td>Cancelled</td><td>NULL</td></tr>
+          <tr><td>1005</td><td>Priya</td><td>Pune</td><td>Fashion</td><td>₹2,499</td><td>2026-10-10</td><td>Delivered</td><td>FEST10</td></tr>
+          <tr><td>1006</td><td>Asha</td><td>Hyderabad</td><td>Fashion</td><td>₹1,199</td><td>2026-10-12</td><td>Returned</td><td>NULL</td></tr>
+          <tr><td>1007</td><td>Zoya</td><td>Bengaluru</td><td>Grocery</td><td>₹1,590</td><td>2026-10-14</td><td>Delivered</td><td>NULL</td></tr>
+          <tr><td>1008</td><td>Ravi</td><td>Chennai</td><td>Electronics</td><td>₹4,999</td><td>2026-10-16</td><td>Delivered</td><td>DEAL20</td></tr>
+          <tr><td>1009</td><td>Meera</td><td>Hyderabad</td><td>Electronics</td><td>₹6,999</td><td>2026-10-18</td><td>Delivered</td><td>NULL</td></tr>
+          <tr><td>1010</td><td>Nikhil</td><td>Pune</td><td>Grocery</td><td>₹1,250</td><td>2026-11-20</td><td>Cancelled</td><td>NULL</td></tr>
+          <tr><td>1011</td><td>Zoya</td><td>Bengaluru</td><td>Fashion</td><td>₹3,299</td><td>2026-11-22</td><td>Delivered</td><td>FEST10</td></tr>
+          <tr><td>1012</td><td>Nikhil</td><td>Pune</td><td>Electronics</td><td>₹8,999</td><td>2026-11-24</td><td>Delivered</td><td>NULL</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">The 12 ShopKart records are fictional and used for teaching. Questions 11–20 use the <strong>orders</strong> table. The first ten employee examples remain unchanged.</div>
+  </section>
+
+  <section aria-label="Level 2 SQL query lessons">
+    <h2>Level 2 — Explore 10 More SQL Queries</h2>
+    <p>Open each question to view the business requirement, SQL statement, explanation and expected results.</p>
+  </section>
+
+  <!-- QUERY 11 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">11</span>
+      <div class="query-heading">
+        <h3>IN — Match Multiple Cities</h3>
+        <p>Help the regional team</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>Which orders were placed by customers in Hyderabad or Bengaluru?</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT order_id, customer_name, city
+FROM orders
+WHERE city IN (&#x27;Hyderabad&#x27;, &#x27;Bengaluru&#x27;)
+ORDER BY order_id;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">IN matches values from a list without repeating many OR conditions. Here we include orders from either of the two cities.</div>
+      <h4>Expected Result</h4>
+      <p>Seven orders match (IDs 1001, 1003, 1004, 1006, 1007, 1009, 1011).</p>
+      <div class="table-scroll"><table><thead><tr><th>order_id</th><th>customer_name</th><th>city</th></tr></thead><tbody><tr><td>1001</td><td>Asha</td><td>Hyderabad</td></tr><tr><td>1003</td><td>Meera</td><td>Hyderabad</td></tr><tr><td>1004</td><td>Kabir</td><td>Bengaluru</td></tr><tr><td>1006</td><td>Asha</td><td>Hyderabad</td></tr><tr><td>1007</td><td>Zoya</td><td>Bengaluru</td></tr><tr><td>1009</td><td>Meera</td><td>Hyderabad</td></tr><tr><td>1011</td><td>Zoya</td><td>Bengaluru</td></tr></tbody></table></div>
+      
+    </div>
+  </details>
+
+  <!-- QUERY 12 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">12</span>
+      <div class="query-heading">
+        <h3>BETWEEN — Filter an Amount Range</h3>
+        <p>Find affordable delivered orders</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>Which delivered orders have amounts between ₹1,000 and ₹5,000, including both limits?</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT order_id, customer_name, amount
+FROM orders
+WHERE status = &#x27;Delivered&#x27;
+  AND amount BETWEEN 1000 AND 5000
+ORDER BY amount, order_id;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">BETWEEN includes both endpoints. AND ensures that only delivered orders within the selected price range are returned.</div>
+      <h4>Expected Result</h4>
+      <p>Five delivered orders match the range: 1002, 1005, 1007, 1008 and 1011.</p>
+      <div class="table-scroll"><table><thead><tr><th>order_id</th><th>customer_name</th><th>amount</th></tr></thead><tbody><tr><td>1007</td><td>Zoya</td><td>1590</td></tr><tr><td>1002</td><td>Ravi</td><td>1899</td></tr><tr><td>1005</td><td>Priya</td><td>2499</td></tr><tr><td>1011</td><td>Zoya</td><td>3299</td></tr><tr><td>1008</td><td>Ravi</td><td>4999</td></tr></tbody></table></div>
+      
+    </div>
+  </details>
+
+  <!-- QUERY 13 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">13</span>
+      <div class="query-heading">
+        <h3>LIKE — Find Names by Pattern</h3>
+        <p>Search customer names</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>Which unique customer names begin with the letter A?</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT DISTINCT customer_name
+FROM orders
+WHERE customer_name LIKE &#x27;A%&#x27;
+ORDER BY customer_name;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">LIKE supports text patterns. A% means the name begins with A, followed by any characters. DISTINCT prevents the same customer appearing more than once.</div>
+      <h4>Expected Result</h4>
+      <p>Asha. The name appears only once because of DISTINCT.</p>
+      <div class="table-scroll"><table><thead><tr><th>customer_name</th></tr></thead><tbody><tr><td>Asha</td></tr></tbody></table></div>
+      
+    </div>
+  </details>
+
+  <!-- QUERY 14 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">14</span>
+      <div class="query-heading">
+        <h3>IS NULL — Find Missing Coupons</h3>
+        <p>Identify orders without a coupon</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>Which delivered orders have no coupon code?</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT order_id, customer_name
+FROM orders
+WHERE status = &#x27;Delivered&#x27;
+  AND coupon_code IS NULL
+ORDER BY order_id;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">IS NULL checks for a missing value. Do not use = NULL, because NULL is not compared using ordinary equality.</div>
+      <h4>Expected Result</h4>
+      <p>Orders 1002, 1007, 1009 and 1012 have no coupon code.</p>
+      <div class="table-scroll"><table><thead><tr><th>order_id</th><th>customer_name</th></tr></thead><tbody><tr><td>1002</td><td>Ravi</td></tr><tr><td>1007</td><td>Zoya</td></tr><tr><td>1009</td><td>Meera</td></tr><tr><td>1012</td><td>Nikhil</td></tr></tbody></table></div>
+      
+    </div>
+  </details>
+
+  <!-- QUERY 15 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">15</span>
+      <div class="query-heading">
+        <h3>COALESCE — Show a Default Value</h3>
+        <p>Create a readable coupon report</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>Show each order and display No Coupon when the coupon code is missing.</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT order_id,
+       COALESCE(coupon_code, &#x27;No Coupon&#x27;) AS coupon_used
+FROM orders
+ORDER BY order_id;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">COALESCE returns the first value that is not NULL. It replaces missing coupon codes in the displayed result without changing the original table.</div>
+      <h4>Expected Result</h4>
+      <p>All 12 orders appear. Missing coupon codes display No Coupon.</p>
+      <div class="table-scroll"><table><thead><tr><th>order_id</th><th>coupon_used</th></tr></thead><tbody><tr><td>1001</td><td>FEST10</td></tr><tr><td>1002</td><td>No Coupon</td></tr><tr><td>1003</td><td>SAVE5</td></tr><tr><td>1004</td><td>No Coupon</td></tr><tr><td>1005</td><td>FEST10</td></tr></tbody></table></div>
+      <p class="muted">Showing the first 5 of 12 rows.</p>
+    </div>
+  </details>
+
+  <!-- QUERY 16 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">16</span>
+      <div class="query-heading">
+        <h3>CASE WHEN — Categorize Orders</h3>
+        <p>Help marketing segment purchases</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>Classify each order as Budget (below ₹2,000), Standard (₹2,000–₹6,999), or Premium (₹7,000 and above).</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT order_id, amount,
+       CASE
+         WHEN amount &lt; 2000 THEN &#x27;Budget&#x27;
+         WHEN amount &lt; 7000 THEN &#x27;Standard&#x27;
+         ELSE &#x27;Premium&#x27;
+       END AS order_band
+FROM orders
+ORDER BY order_id;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">CASE evaluates conditions in order and returns a label. A value below 2000 is Budget; otherwise a value below 7000 is Standard; everything else is Premium.</div>
+      <h4>Expected Result</h4>
+      <p>All 12 orders are labelled Budget, Standard or Premium.</p>
+      <div class="table-scroll"><table><thead><tr><th>order_id</th><th>amount</th><th>order_band</th></tr></thead><tbody><tr><td>1001</td><td>12999</td><td>Premium</td></tr><tr><td>1002</td><td>1899</td><td>Budget</td></tr><tr><td>1003</td><td>850</td><td>Budget</td></tr><tr><td>1004</td><td>7999</td><td>Premium</td></tr><tr><td>1005</td><td>2499</td><td>Standard</td></tr></tbody></table></div>
+      <p class="muted">Showing the first 5 of 12 rows.</p>
+    </div>
+  </details>
+
+  <!-- QUERY 17 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">17</span>
+      <div class="query-heading">
+        <h3>COUNT DISTINCT — Count Unique Buyers</h3>
+        <p>Measure successful customers</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>How many different customers have at least one delivered order?</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT COUNT(DISTINCT customer_name) AS unique_customers
+FROM orders
+WHERE status = &#x27;Delivered&#x27;;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">COUNT(DISTINCT ...) counts each customer only once. WHERE excludes cancelled and returned orders before the calculation.</div>
+      <h4>Expected Result</h4>
+      <p>6 unique customers have delivered orders.</p>
+      <div class="table-scroll"><table><thead><tr><th>unique_customers</th></tr></thead><tbody><tr><td>6</td></tr></tbody></table></div>
+      
+    </div>
+  </details>
+
+  <!-- QUERY 18 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">18</span>
+      <div class="query-heading">
+        <h3>SUM + HAVING — Find High-Revenue Categories</h3>
+        <p>Prioritize sales categories</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>Which categories earned more than ₹7,000 from delivered orders?</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT category,
+       SUM(amount) AS delivered_revenue
+FROM orders
+WHERE status = &#x27;Delivered&#x27;
+GROUP BY category
+HAVING SUM(amount) &gt; 7000
+ORDER BY delivered_revenue DESC;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">WHERE keeps delivered orders; GROUP BY creates a total for each category; HAVING filters categories based on their aggregated revenue.</div>
+      <h4>Expected Result</h4>
+      <p>Electronics earns ₹33,996 and Fashion earns ₹7,697. Grocery is below the threshold.</p>
+      <div class="table-scroll"><table><thead><tr><th>category</th><th>delivered_revenue</th></tr></thead><tbody><tr><td>Electronics</td><td>33996</td></tr><tr><td>Fashion</td><td>7697</td></tr></tbody></table></div>
+      
+    </div>
+  </details>
+
+  <!-- QUERY 19 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">19</span>
+      <div class="query-heading">
+        <h3>Conditional Aggregation — Order Status by City</h3>
+        <p>Build a city performance report</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>For each city, count Delivered, Cancelled and Returned orders in separate columns.</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT city,
+       SUM(CASE WHEN status = &#x27;Delivered&#x27; THEN 1 ELSE 0 END) AS delivered,
+       SUM(CASE WHEN status = &#x27;Cancelled&#x27; THEN 1 ELSE 0 END) AS cancelled,
+       SUM(CASE WHEN status = &#x27;Returned&#x27; THEN 1 ELSE 0 END) AS returned
+FROM orders
+GROUP BY city
+ORDER BY city;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">CASE turns each matching status into 1, otherwise 0. SUM adds those values to build three counts in one row per city.</div>
+      <h4>Expected Result</h4>
+      <p>Each city has one row and three separate order-status counts.</p>
+      <div class="table-scroll"><table><thead><tr><th>city</th><th>delivered</th><th>cancelled</th><th>returned</th></tr></thead><tbody><tr><td>Bengaluru</td><td>2</td><td>1</td><td>0</td></tr><tr><td>Chennai</td><td>2</td><td>0</td><td>0</td></tr><tr><td>Hyderabad</td><td>3</td><td>0</td><td>1</td></tr><tr><td>Pune</td><td>2</td><td>1</td><td>0</td></tr></tbody></table></div>
+      
+    </div>
+  </details>
+
+  <!-- QUERY 20 -->
+  <details class="query-card">
+    <summary>
+      <span class="number">20</span>
+      <div class="query-heading">
+        <h3>Date Functions — Monthly Sales Summary</h3>
+        <p>Prepare a monthly sales dashboard</p>
+      </div>
+      <span class="arrow">⌄</span>
+    </summary>
+    <div class="query-content">
+      <h4>Business Question</h4>
+      <p>For each month, find the number of delivered orders and their total revenue.</p>
+      <h4>SQL Query</h4>
+      <div class="sql-box"><pre>SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS sales_month,
+       COUNT(*) AS delivered_orders,
+       SUM(amount) AS monthly_revenue
+FROM orders
+WHERE status = &#x27;Delivered&#x27;
+GROUP BY strftime(&#x27;%Y-%m&#x27;, order_date)
+ORDER BY sales_month;</pre></div>
+      <h4>Explanation</h4>
+      <div class="explanation">strftime(&#x27;%Y-%m&#x27;, ...) extracts the year and month in SQLite. Grouping by this value creates one row per month; COUNT and SUM summarize delivered orders.</div>
+      <h4>Expected Result</h4>
+      <p>September ₹15,748 (3 delivered), October ₹16,087 (4 delivered), November ₹12,298 (2 delivered).</p>
+      <div class="table-scroll"><table><thead><tr><th>sales_month</th><th>delivered_orders</th><th>monthly_revenue</th></tr></thead><tbody><tr><td>2026-09</td><td>3</td><td>15748</td></tr><tr><td>2026-10</td><td>4</td><td>16087</td></tr><tr><td>2026-11</td><td>2</td><td>12298</td></tr></tbody></table></div>
+      
+    </div>
+  </details>
+
+  <!-- END LEVEL 2 ADDITIONS -->
+
+  <!-- COMPLETE -->
+  <section class="takeaway">
+
+    <h2>You've Explored 20 SQL Queries!</h2>
+
+    <p>
+      You have learned how SQL can
+      retrieve, filter, sort, group
+      and combine information.
+    </p>
+
+    <p>
+      The next step is to practise
+      writing these queries yourself.
+    </p>
+
+    <a class="button" href="./lab.html">
+      Start 10 Free Interactive SQL Labs →
+    </a>
+
+  </section>
+
+  <!-- NAVIGATION -->
+  <section class="card">
+
+    <span class="label">CONTINUE LEARNING</span>
+
+    <h2>Continue Your SQL Learning Journey</h2>
+
+    <a class="button" href="./index.html">
+      ← Back to Homepage
+    </a>
+
+    <a class="button" href="./lab.html">
+      Practice SQL Queries →
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  <strong>Queryvello</strong>
+  <p>Learn SQL. Practice Queries. Master Interviews.</p>
+</footer>
+
+</body>
+</html>
