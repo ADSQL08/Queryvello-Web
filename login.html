@@ -259,6 +259,22 @@
         document.querySelectorAll('form button[type="submit"]').forEach(b => b.disabled = true);
         return;
       }
+      async function checkPremiumSubscription() {
+  if (!authClient) {
+    return false;
+  }
+
+  const { data, error } = await authClient.rpc(
+    'has_active_subscription'
+  );
+
+  if (error) {
+    console.error('Subscription check failed:', error.message);
+    return false;
+  }
+
+  return data === true;
+}
       authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
       authClient.auth.onAuthStateChange((event, session) => {
         if (event === 'PASSWORD_RECOVERY') {
