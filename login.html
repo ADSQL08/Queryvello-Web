@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create your Queryvello student account, sign in, or reset your password.">
+  <title>Student Login & Sign Up | Queryvello</title>
+  <style>
+    :root{--navy:#101d35;--blue:#17365c;--teal:#0a9989;--light:#f4f7fb;--text:#1a2940;--muted:#65748b;--line:#dbe4ed}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:var(--light);font:16px/1.6 Arial,Helvetica,sans-serif;color:var(--text)}
+    header{background:var(--navy);padding:20px max(5%,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{color:#fff;font-size:28px;font-weight:800;text-decoration:none;letter-spacing:-.8px}
+    .logo span{color:#4fe0c3}
+    header nav{display:flex;gap:20px}
+    header nav a{color:#e1e9f2;font-size:14px;text-decoration:none}
+    header nav a:hover{color:#4fe0c3}
+    .main{max-width:1160px;margin:64px auto 86px;padding:0 25px;display:grid;grid-template-columns:1fr 460px;align-items:center;gap:90px}
+    .eyebrow{text-transform:uppercase;letter-spacing:2.3px;font-size:12px;color:#0b8175;font-weight:800}
+    h1{color:var(--navy);font-size:clamp(36px,4.4vw,56px);letter-spacing:-1.7px;line-height:1.12;margin:17px 0}
+    .lead{font-size:17px;color:var(--muted);max-width:560px}
+    .feature{display:flex;align-items:center;gap:13px;margin:20px 0;font-size:15px;color:#35475e}
+    .feature-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#e3f8f2;color:#067669;font-weight:800;flex-shrink:0}
+    .fineprint{font-size:13px;color:var(--muted);margin-top:28px}
+    .card{background:#fff;border:1px solid #dfe7ef;box-shadow:0 14px 50px rgba(15,32,54,.08);border-radius:20px;padding:30px}
+    .card h2{font-size:25px;letter-spacing:-.7px;color:var(--navy);margin:0 0 5px}
+    .card-sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+    .tabs{background:#f2f6f8;padding:5px;border-radius:11px;display:flex;gap:6px;margin-bottom:22px}
+    .tabs button{flex:1;padding:11px 9px;border:0;border-radius:8px;background:transparent;color:#50617a;font-weight:700;font-size:14px;cursor:pointer}
+    .tabs button[aria-selected="true"]{color:#fff;background:var(--navy);box-shadow:0 2px 7px #101d3526}
+    label{display:block;font-weight:700;color:#34455b;font-size:13px;margin:16px 0 6px}
+    input{display:block;width:100%;border:1px solid #ced9e4;border-radius:10px;background:#fff;padding:13px 14px;font:inherit;font-size:15px;color:var(--navy)}
+    input:focus{outline:3px solid #d5f5ef;border-color:#0a9989}
+    button.primary{width:100%;border:0;border-radius:10px;padding:14px 17px;background:#098b7e;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin-top:20px}
+    button.primary:hover:not(:disabled){background:#076d63}
+    button:disabled{opacity:.64;cursor:wait}
+    .inline-action{border:0;background:transparent;color:#087f73;font-size:14px;cursor:pointer;font-weight:700;padding:4px 0}
+    .form-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .message{border-radius:10px;padding:11px 13px;margin:16px 0 2px;font-size:14px;background:#ecf3ff;color:#20477b;overflow-wrap:anywhere}
+    .message.error{background:#fff0ee;color:#9c3027}
+    .message.good{background:#e8f8f1;color:#0c6652}
+    .small-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+    .identity{overflow-wrap:anywhere;font-weight:800;color:var(--navy)}
+    footer{text-align:center;font-size:13px;color:#64748b;padding:24px}
+    @media(max-width:870px){.main{grid-template-columns:1fr;gap:22px;margin:30px auto 50px;max-width:600px}.intro h1{font-size:37px}.intro .feature,.intro .fineprint{display:none}.lead{margin-bottom:0}}
+    @media(max-width:460px){header{padding:17px 18px}.logo{font-size:25px}header nav{gap:13px}header nav a{font-size:12px}.main{padding:0 14px}.card{padding:21px 18px;border-radius:16px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="./index.html">Query<span>vello</span></a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html">Home</a>
+      <a href="./lab.html">Free SQL Labs</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="intro" aria-label="About student accounts">
+      <div class="eyebrow">Queryvello Student Accounts</div>
+      <h1>Your SQL learning journey starts here.</h1>
+      <p class="lead">Register your student account, sign in securely and get ready for a smarter way to learn and practise SQL.</p>
+      <div class="feature"><span class="feature-icon">✓</span>Learn SQL with practical lessons and examples</div>
+      <div class="feature"><span class="feature-icon">✓</span>Explore 10 free interactive SQL labs</div>
+      <div class="feature"><span class="feature-icon">✓</span>Premium subscriptions are coming soon</div>
+      <p class="fineprint">Login is being introduced first. Subscriber-only content and cross-device progress will be enabled in later steps.</p>
+    </section>
+
+    <section class="card" aria-label="Student authentication">
+      <div id="setupMessage" class="message error" hidden role="alert"></div>
+
+      <div id="guest">
+        <h2 id="panelTitle">Welcome back</h2>
+        <p class="card-sub" id="panelSubtitle">Sign in to your Queryvello student account.</p>
+        <div class="tabs" id="authTabs" role="tablist" aria-label="Account options">
+          <button type="button" id="loginTab" aria-selected="true">Sign In</button>
+          <button type="button" id="signupTab" aria-selected="false">Create Account</button>
+        </div>
+
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+          <button type="submit" class="primary">Sign In</button>
+          <div class="form-foot"><button type="button" class="inline-action" id="forgotLink">Forgot password?</button></div>
+        </form>
+
+        <form id="signupForm" hidden>
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label for="signupPassword">Create password</label>
+          <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <label for="signupConfirm">Confirm password</label>
+          <input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" required>
+          <button type="submit" class="primary">Create Student Account</button>
+          <p class="small-note">Use at least 8 characters. If email confirmation is enabled, check your inbox after signing up.</p>
+        </form>
+
+        <form id="forgotForm" hidden>
+          <label for="forgotEmail">Your account email</label>
+          <input id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button type="submit" class="primary">Send Reset Link</button>
+          <div class="form-foot"><button type="button" class="inline-action" id="backLogin">Back to Sign In</button></div>
+        </form>
+
+        <form id="updateForm" hidden>
+          <label for="newPassword">New password</label>
+          <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <label for="confirmNewPassword">Confirm new password</label>
+          <input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <button type="submit" class="primary">Update Password</button>
+        </form>
+      </div>
+
+      <div id="account" hidden>
+        <h2>You're signed in</h2>
+        <p class="card-sub">Your Queryvello student account is active.</p>
+        <p>Signed in as:</p>
+        <p class="identity" id="accountEmail"></p>
+        <p class="small-note">Your free SQL lessons remain available. Premium access and synced progress are not enabled yet.</p>
+        <a class="inline-action" href="./lab.html">Go to 10 Free SQL Labs</a>
+        <button type="button" id="logoutButton" class="primary">Sign Out</button>
+      </div>
+      <div id="status" role="status" aria-live="polite" class="message" hidden></div>
+    </section>
+  </main>
+  <footer>© Queryvello · Learn SQL. Practice Queries. Master Interviews.</footer>
+
+  <!-- Only the Supabase publishable key belongs in browser HTML. NEVER paste a secret or service_role key. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    'use strict';
+    const SUPABASE_URL = 'https://fvgxdzicmrjwmejwwclc.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Rpa0XFKTAHIAbROsXestKg_spdLwGe3';
+    const AUTH_PAGE_URL = 'https://queryvello-web.netlify.app/login.html';
+
+    const $ = id => document.getElementById(id);
+    let authClient;
+    let recoveryMode = false;
+    const originalRecoveryLink = /(?:[?#&])type=recovery(?:[&#]|$)/i.test(window.location.href);
+
+    function status(message, kind = '') {
+      const element = $('status');
+      element.textContent = message;
+      element.className = 'message' + (kind ? ' ' + kind : '');
+      element.hidden = false;
+    }
+    function clearStatus() { $('status').hidden = true; $('status').textContent = ''; }
+    function setBusy(busy) {
+      document.querySelectorAll('form button[type="submit"], #logoutButton').forEach(button => button.disabled = busy);
+    }
+    function showMode(mode) {
+      const titles = {
+        login: ['Welcome back', 'Sign in to your Queryvello student account.'],
+        signup: ['Create your account', 'Join Queryvello with your email address.'],
+        forgot: ['Reset your password', 'We will email you a link to create a new password.'],
+        update: ['Choose a new password', 'Enter and confirm your new password below.']
+      };
+      $('guest').hidden = false;
+      $('account').hidden = true;
+      for (const value of ['login', 'signup', 'forgot', 'update']) $(value + 'Form').hidden = mode !== value;
+      $('authTabs').hidden = mode === 'forgot' || mode === 'update';
+      $('loginTab').setAttribute('aria-selected', String(mode === 'login'));
+      $('signupTab').setAttribute('aria-selected', String(mode === 'signup'));
+      $('panelTitle').textContent = titles[mode][0];
+      $('panelSubtitle').textContent = titles[mode][1];
+      clearStatus();
+    }
+    function showAccount(user) {
+      if (recoveryMode) return;
+      $('guest').hidden = true;
+      $('account').hidden = false;
+      $('accountEmail').textContent = user.email || 'Student';
+      clearStatus();
+    }
+    function showError(error) { status(error?.message || 'Something went wrong. Please try again.', 'error'); }
+
+    $('loginTab').addEventListener('click', () => showMode('login'));
+    $('signupTab').addEventListener('click', () => showMode('signup'));
+    $('forgotLink').addEventListener('click', () => showMode('forgot'));
+    $('backLogin').addEventListener('click', () => showMode('login'));
+
+    $('loginForm').addEventListener('submit', async event => {
+      event.preventDefault(); clearStatus(); setBusy(true);
+      try {
+        const { data, error } = await authClient.auth.signInWithPassword({
+          email: $('loginEmail').value.trim(), password: $('loginPassword').value
+        });
+        if (error) throw error;
+        if (data.user) showAccount(data.user);
+      } catch (error) { showError(error); } finally { setBusy(false); }
+    });
+
+    $('signupForm').addEventListener('submit', async event => {
+      event.preventDefault(); clearStatus();
+      if ($('signupPassword').value !== $('signupConfirm').value) {
+        status('Passwords do not match.', 'error'); return;
+      }
+      setBusy(true);
+      try {
+        const { data, error } = await authClient.auth.signUp({
+          email: $('signupEmail').value.trim(), password: $('signupPassword').value,
+          options: { emailRedirectTo: AUTH_PAGE_URL }
+        });
+        if (error) throw error;
+        if (data.session && data.user) showAccount(data.user);
+        else status('If registration is available for this address, check your email for a verification link before signing in.', 'good');
+      } catch (error) { showError(error); } finally { setBusy(false); }
+    });
+
+    $('forgotForm').addEventListener('submit', async event => {
+      event.preventDefault(); clearStatus(); setBusy(true);
+      try {
+        const { error } = await authClient.auth.resetPasswordForEmail($('forgotEmail').value.trim(), {
+          redirectTo: AUTH_PAGE_URL
+        });
+        if (error) throw error;
+        status('If an account exists for this email, a password-reset link will be sent. Please check your inbox.', 'good');
+      } catch (error) { showError(error); } finally { setBusy(false); }
+    });
+
+    $('updateForm').addEventListener('submit', async event => {
+      event.preventDefault(); clearStatus();
+      if ($('newPassword').value !== $('confirmNewPassword').value) {
+        status('Passwords do not match.', 'error'); return;
+      }
+      setBusy(true);
+      try {
+        const { error } = await authClient.auth.updateUser({ password: $('newPassword').value });
+        if (error) throw error;
+        await authClient.auth.signOut();
+        recoveryMode = false;
+        showMode('login');
+        status('Your password was updated. Sign in with your new password.', 'good');
+      } catch (error) { showError(error); } finally { setBusy(false); }
+    });
+
+    $('logoutButton').addEventListener('click', async () => {
+      setBusy(true);
+      try {
+        const { error } = await authClient.auth.signOut();
+        if (error) throw error;
+        showMode('login'); status('Signed out successfully.', 'good');
+      } catch (error) { showError(error); } finally { setBusy(false); }
+    });
+
+    async function init() {
+      if (!SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')) {
+        $('setupMessage').hidden = false;
+        $('setupMessage').textContent = 'Setup is incomplete: add your Supabase publishable key to login.html before using this page.';
+        document.querySelectorAll('form button[type="submit"]').forEach(b => b.disabled = true);
+        return;
+      }
+      if (!window.supabase?.createClient) {
+        $('setupMessage').hidden = false;
+        $('setupMessage').textContent = 'Could not load the login library. Check your internet connection and refresh.';
+        document.querySelectorAll('form button[type="submit"]').forEach(b => b.disabled = true);
+        return;
+      }
+      authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      authClient.auth.onAuthStateChange((event, session) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          recoveryMode = true;
+          showMode('update');
+          return;
+        }
+        if (event === 'SIGNED_OUT' && !recoveryMode) showMode('login');
+        else if (event === 'SIGNED_IN' && session?.user && !recoveryMode && !originalRecoveryLink) showAccount(session.user);
+      });
+      try {
+        const { data, error } = await authClient.auth.getSession();
+        if (error) throw error;
+        if (data.session?.user && !recoveryMode && !originalRecoveryLink) showAccount(data.session.user);
+      } catch (error) { showError(error); }
+    }
+    init();
+  </script>
+</body>
+</html>
