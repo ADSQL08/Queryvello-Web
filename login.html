@@ -289,6 +289,18 @@
       isPremium ? 'Active' : 'Inactive'
     );
   });
+
+  // Step 8F.7 - Temporary premium storage test
+  authClient.storage
+    .from('premium-content')
+    .download('sql-learning/lesson-01.json')
+    .then(({ data, error }) => {
+      if (error) {
+        console.log('PREMIUM TEST: ACCESS DENIED', error.message);
+      } else {
+        console.log('PREMIUM TEST: ACCESS GRANTED');
+      }
+    });
 }
         if (event === 'SIGNED_OUT' && !recoveryMode) showMode('login');
         else if (event === 'SIGNED_IN' && session?.user && !recoveryMode && !originalRecoveryLink) showAccount(session.user);
