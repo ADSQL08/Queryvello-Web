@@ -282,6 +282,14 @@
           showMode('update');
           return;
         }
+        if (session?.user) {
+  checkPremiumSubscription().then(isPremium => {
+    console.log(
+      'QueryVello premium subscription:',
+      isPremium ? 'Active' : 'Inactive'
+    );
+  });
+}
         if (event === 'SIGNED_OUT' && !recoveryMode) showMode('login');
         else if (event === 'SIGNED_IN' && session?.user && !recoveryMode && !originalRecoveryLink) showAccount(session.user);
       });
