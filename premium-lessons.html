@@ -260,14 +260,9 @@ async function loadSelectedLesson() {
   try {
     const lesson = JSON.parse(await file.text());
 
-    document.getElementById('lessonTitle').textContent =
-      lesson.title || 'SQL Lesson';
+    
+displayLessonDetails(lesson);
 
-    document.getElementById('lessonDescription').textContent =
-      lesson.description || '';
-
-    document.getElementById('lessonExample').textContent =
-      lesson.example || '';
 
     message.textContent = '';
 
@@ -326,14 +321,9 @@ async function loadPremiumLesson() {
   try {
     const lesson = JSON.parse(await file.text());
 
-    document.getElementById('lessonTitle')
-      .textContent = lesson.title || 'SQL Lesson';
+   
+displayLessonDetails(lesson);
 
-    document.getElementById('lessonDescription')
-      .textContent = lesson.description || '';
-
-    document.getElementById('lessonExample')
-      .textContent = lesson.example || '';
 
     message.textContent = '';
     document.getElementById('lessonContent')
