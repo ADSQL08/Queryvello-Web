@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>150 SQL Practice Labs | QueryVello</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #10213b;
+}
+
+header {
+  background: #101d35;
+  padding: 22px 7%;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 { margin: 0; }
+
+header a {
+  color: white;
+  text-decoration: none;
+}
+
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #00000012;
+  margin-bottom: 20px;
+}
+
+h1, h2 { color: #10213b; }
+
+.lab {
+  border: 1px solid #dce5ef;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+button {
+  background: #099989;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 14px;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  font-family: monospace;
+}
+
+#premiumContent { display: none; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>QueryVello</h2>
+  <a href="index.html">Home</a>
+</header>
+
+<main>
+<section class="card">
+  <h1>150 Premium SQL Practice Labs</h1>
+  <p>Practice SQL with real-world challenges,
+     interview questions, and database exercises.</p>
+
+  <p id="accessMessage">
+    Checking your subscription...
+  </p>
+
+  <div id="premiumContent">
+    <h2>SQL Practice Lab</h2>
+
+    <div class="lab">
+      <h3 id="labTitle">Loading lab...</h3>
+      <p id="labQuestion"></p>
+
+      <textarea id="sqlAnswer"
+        placeholder="Write your SQL query here..."></textarea>
+
+      <p>
+        <button onclick="submitAnswer()">
+          Check Answer
+        </button>
+      </p>
+
+      <p id="resultMessage"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+  "https://fvgxdzicmrjwmejwwclc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_Rpa0XFKTAHIAbROsXestKg_spdLwGe3";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let currentLab = null;
+
+const message = document.getElementById(
+  'accessMessage'
+);
+
+async function loadPremiumLab() {
+  const { data: userData, error: userError } =
+    await client.auth.getUser();
+
+  if (userError || !userData.user) {
+    message.innerHTML =
+      'Please sign in to access premium labs. ' +
+      '<a href="login.html">Login / Register</a>';
+    return;
+  }
+
+  const { data: sessionValid, error: sessionError } =
+    await client.rpc('is_active_session');
+
+  if (sessionError || sessionValid !== true) {
+    message.textContent =
+      'Your login session is no longer authorized. ' +
+      'Please sign in again.';
+    return;
+  }
+
+  const { data: subscribed, error: subscriptionError } =
+    await client.rpc('has_active_subscription');
+
+  if (subscriptionError || subscribed !== true) {
+    message.textContent =
+      'Premium labs require an active subscription. ' +
+      'Enrollment is coming soon.';
+    return;
+  }
+
+  const { data: file, error: downloadError } =
+    await client.storage
+      .from('premium-content')
+      .download('premium-labs/lab-01.json');
+
+  if (downloadError) {
+    message.textContent =
+      'Premium lab content is not available yet.';
+    console.error(downloadError.message);
+    return;
+  }
+
+  try {
+    currentLab = JSON.parse(await file.text());
+
+    document.getElementById('labTitle')
+      .textContent = currentLab.title || 'SQL Lab';
+
+    document.getElementById('labQuestion')
+      .textContent = currentLab.question || '';
+
+    message.textContent = '';
+    document.getElementById('premiumContent')
+      .style.display = 'block';
+
+  } catch (error) {
+    message.textContent = 'Unable to load the lab.';
+    console.error(error);
+  }
+}
+
+function submitAnswer() {
+  document.getElementById('resultMessage')
+    .textContent =
+      'SQL execution and answer validation will be ' +
+      'enabled in the next development step.';
+}
+
+loadPremiumLab();
+</script>
+
+</body>
+</html>
