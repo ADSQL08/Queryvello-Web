@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Premium SQL Lessons | QueryVello</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #10213b;
+}
+
+header {
+  background: #101d35;
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 { margin: 0; }
+
+header a {
+  color: white;
+  text-decoration: none;
+}
+
+main {
+  max-width: 950px;
+  margin: 45px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 32px;
+  box-shadow: 0 5px 25px #00000012;
+}
+
+h1 { color: #10213b; }
+
+button, .button {
+  display: inline-block;
+  padding: 12px 22px;
+  background: #099989;
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.lesson {
+  background: #f1f6fa;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+pre {
+  background: #101d35;
+  color: white;
+  padding: 18px;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+#lessonContent { display: none; }
+
+.status {
+  margin-top: 15px;
+  line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>QueryVello</h2>
+  <a href="index.html">Home</a>
+</header>
+
+<main>
+  <section class="card">
+    <h1>50 Premium SQL Learning Lessons</h1>
+
+    <p>
+      Master SQL from beginner to advanced level
+      with practical examples and explanations.
+    </p>
+
+    <div id="accessMessage" class="status">
+      Checking your subscription...
+    </div>
+
+    <div id="lessonContent">
+      <h2 id="lessonTitle"></h2>
+      <p id="lessonDescription"></p>
+      <pre><code id="lessonExample"></code></pre>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+  "https://fvgxdzicmrjwmejwwclc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_Rpa0XFKTAHIAbROsXestKg_spdLwGe3";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const message = document.getElementById(
+  'accessMessage'
+);
+
+async function loadPremiumLesson() {
+  const { data: userData, error: userError } =
+    await client.auth.getUser();
+
+  if (userError || !userData.user) {
+    message.innerHTML =
+      'Please sign in to access premium lessons. ' +
+      '<a href="login.html">Login / Register</a>';
+    return;
+  }
+
+  const { data: validSession, error: sessionError } =
+    await client.rpc('is_active_session');
+
+  if (sessionError || validSession !== true) {
+    message.textContent =
+      'Your login session is no longer authorized. ' +
+      'Please sign in again.';
+    return;
+  }
+
+  const { data: subscribed, error: subscriptionError } =
+    await client.rpc('has_active_subscription');
+
+  if (subscriptionError || subscribed !== true) {
+    message.textContent =
+      'Premium access requires an active subscription. ' +
+      'Premium enrollment is coming soon.';
+    return;
+  }
+
+  const { data: file, error: downloadError } =
+    await client.storage
+      .from('premium-content')
+      .download('sql-learning/lesson-01.json');
+
+  if (downloadError) {
+    message.textContent =
+      'Unable to load the lesson. Please try again.';
+    console.error(downloadError.message);
+    return;
+  }
+
+  try {
+    const lesson = JSON.parse(await file.text());
+
+    document.getElementById('lessonTitle')
+      .textContent = lesson.title || 'SQL Lesson';
+
+    document.getElementById('lessonDescription')
+      .textContent = lesson.description || '';
+
+    document.getElementById('lessonExample')
+      .textContent = lesson.example || '';
+
+    message.textContent = '';
+    document.getElementById('lessonContent')
+      .style.display = 'block';
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      'Unable to read the lesson content.';
+  }
+}
+
+loadPremiumLesson();
+</script>
+
+</body>
+</html>
