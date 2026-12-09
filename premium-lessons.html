@@ -145,6 +145,83 @@ const client = window.supabase.createClient(
 const message = document.getElementById(
   'accessMessage'
 );
+      
+function populateLessonSelector() {
+  const selector = document.getElementById('lessonNumber');
+
+  // Prevent duplicate dropdown options
+  selector.innerHTML = '<option value="">Choose a lesson</option>';
+
+  for (let i = 1; i <= 50; i++) {
+    const option = document.createElement('option');
+    option.value = String(i);
+    option.textContent = `Lesson ${i}`;
+    selector.appendChild(option);
+  }
+}
+
+async function loadSelectedLesson() {
+  const number = document.getElementById('lessonNumber').value;
+  if (!number) return;
+
+  // Verify session and subscription before loading
+  const { data: sessionValid, error: sessionError } =
+    await client.rpc('is_active_session');
+
+  const { data: subscribed, error: subscriptionError } =
+    await client.rpc('has_active_subscription');
+
+  if (
+    sessionError ||
+    subscriptionError ||
+    sessionValid !== true ||
+    subscribed !== true
+  ) {
+    document.getElementById('lessonContent')
+      .style.display = 'none';
+
+    document.getElementById('lessonSelector')
+      .style.display = 'none';
+
+    message.textContent =
+      'An active subscription and authorized login are required.';
+    return;
+  }
+
+  const path =
+    `sql-learning/lesson-${number.padStart(2, '0')}.json`;
+
+  const { data: file, error } = await client.storage
+    .from('premium-content')
+    .download(path);
+
+  if (error) {
+    message.textContent = 'Unable to load the selected lesson.';
+    return;
+  }
+
+  try {
+    const lesson = JSON.parse(await file.text());
+
+    document.getElementById('lessonTitle').textContent =
+      lesson.title || 'SQL Lesson';
+
+    document.getElementById('lessonDescription').textContent =
+      lesson.description || '';
+
+    document.getElementById('lessonExample').textContent =
+      lesson.example || '';
+
+    message.textContent = '';
+
+    document.getElementById('lessonContent')
+      .style.display = 'block';
+  } catch (error) {
+    message.textContent = 'Unable to read lesson content.';
+    console.error(error);
+  }
+}
+
 
 async function loadPremiumLesson() {
   const { data: userData, error: userError } =
