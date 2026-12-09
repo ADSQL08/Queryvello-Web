@@ -182,6 +182,40 @@ function populateLessonSelector() {
     selector.appendChild(option);
   }
 }
+      
+function toggleAnswer() {
+  const box = document.getElementById('answerBox');
+
+  box.style.display =
+    box.style.display === 'none' ? 'block' : 'none';
+}
+
+function displayLessonDetails(lesson) {
+  document.getElementById('lessonTitle').textContent =
+    lesson.title || 'SQL Lesson';
+
+  document.getElementById('lessonDescription').textContent =
+    lesson.description || '';
+
+  document.getElementById('lessonSyntax').textContent =
+    lesson.syntax || 'Not available';
+
+  document.getElementById('lessonExample').textContent =
+    lesson.example || '';
+
+  document.getElementById('lessonExplanation').textContent =
+    lesson.explanation || '';
+
+  document.getElementById('lessonQuestion').textContent =
+    lesson.practice_question || '';
+
+  document.getElementById('lessonAnswer').textContent =
+    lesson.practice_answer || '';
+
+  document.getElementById('answerBox')
+    .style.display = 'none';
+}
+
 
 async function loadSelectedLesson() {
   const number = document.getElementById('lessonNumber').value;
