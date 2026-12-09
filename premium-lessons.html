@@ -103,6 +103,22 @@ pre {
     <div id="accessMessage" class="status">
       Checking your subscription...
     </div>
+        
+<div id="lessonSelector" style="display:none;margin:20px 0;">
+  <label for="lessonNumber">
+    <strong>Select SQL Lesson:</strong>
+  </label>
+
+  <select id="lessonNumber" onchange="loadSelectedLesson()">
+    <option value="">Choose a lesson</option>
+  </select>
+</div>
+
+<div id="lessonContent">
+  <h2 id="lessonTitle"></h2>
+  <p id="lessonDescription"></p>
+  <pre><code id="lessonExample"></code></pre>
+</div>
 
     <div id="lessonContent">
       <h2 id="lessonTitle"></h2>
