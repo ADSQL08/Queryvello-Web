@@ -110,6 +110,14 @@ textarea {
 
     <div class="lab">
       <h3 id="labTitle">Loading lab...</h3>
+      
+<div style="margin:15px 0;">
+  <button type="button" onclick="toggleHint()">
+    Show / Hide Hint
+  </button>
+  <p id="labHint" style="display:none;"></p>
+</div>
+
       <p id="labQuestion"></p>
 
       <textarea id="sqlAnswer"
@@ -209,7 +217,7 @@ async function loadSelectedLab() {
 
     document.getElementById('labQuestion').textContent =
       currentLab.question || '';
-
+resetLabHint();
     document.getElementById('sqlAnswer').value = '';
     document.getElementById('resultMessage').textContent = '';
     message.textContent = '';
@@ -268,6 +276,7 @@ async function loadPremiumLab() {
   }
 
   try {
+    resetLabHint();
     currentLab = JSON.parse(await file.text());
 
     document.getElementById('labTitle')
@@ -293,6 +302,27 @@ document.getElementById('labNumber').value = '1';
     console.error(error);
   }
 }
+  
+function toggleHint() {
+  const hint = document.getElementById('labHint');
+
+  if (hint.style.display === 'none') {
+    hint.textContent =
+      currentLab?.hint || 'No hint available.';
+    hint.style.display = 'block';
+  } else {
+    hint.style.display = 'none';
+  }
+}
+
+function resetLabHint() {
+  document.getElementById('labHint')
+    .style.display = 'none';
+
+  document.getElementById('labHint')
+    .textContent = '';
+}
+
 
 function submitAnswer() {
   document.getElementById('resultMessage')
