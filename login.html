@@ -282,7 +282,8 @@
           showMode('update');
           return;
         }
-        if (
+        
+if (
   session?.user &&
   (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')
 ) {
@@ -293,18 +294,30 @@
 
     if (error) {
       console.error(
-        'QueryVello session registration failed:',
+        'Session registration failed:',
         error.message
       );
       return;
     }
 
+    if (data === false) {
+      console.log('Older session detected. Signing out.');
+
+      await authClient.auth.signOut({ scope: 'local' });
+
+      alert(
+        'Your QueryVello account was signed in on ' +
+        'another device. Please sign in again.'
+      );
+      return;
+    }
+
     console.log(
-      'QueryVello single-session registration:',
-      data ? 'Successful' : 'Not authorized'
+      'QueryVello single-session registration: Successful'
     );
   }, 0);
 }
+
         if (session?.user) {
   checkPremiumSubscription().then(isPremium => {
     console.log(
