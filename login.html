@@ -282,6 +282,29 @@
           showMode('update');
           return;
         }
+        if (
+  session?.user &&
+  (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')
+) {
+  setTimeout(async () => {
+    const { data, error } = await authClient.rpc(
+      'register_active_session'
+    );
+
+    if (error) {
+      console.error(
+        'QueryVello session registration failed:',
+        error.message
+      );
+      return;
+    }
+
+    console.log(
+      'QueryVello single-session registration:',
+      data ? 'Successful' : 'Not authorized'
+    );
+  }, 0);
+}
         if (session?.user) {
   checkPremiumSubscription().then(isPremium => {
     console.log(
