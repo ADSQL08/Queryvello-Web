@@ -259,11 +259,22 @@
         document.querySelectorAll('form button[type="submit"]').forEach(b => b.disabled = true);
         return;
       }
-      async function checkPremiumSubscription() {
+      
+async function checkPremiumSubscription() {
   if (!authClient) {
     return false;
   }
 
+  // First verify the current login session
+  const { data: sessionValid, error: sessionError } =
+    await authClient.rpc('is_active_session');
+
+  if (sessionError || sessionValid !== true) {
+    console.log('QueryVello: Session not authorized');
+    return false;
+  }
+
+  // Then verify the paid subscription
   const { data, error } = await authClient.rpc(
     'has_active_subscription'
   );
@@ -275,6 +286,7 @@
 
   return data === true;
 }
+
       authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
       authClient.auth.onAuthStateChange((event, session) => {
         if (event === 'PASSWORD_RECOVERY') {
