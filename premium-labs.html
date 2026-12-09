@@ -93,6 +93,17 @@ textarea {
   <p id="accessMessage">
     Checking your subscription...
   </p>
+  
+<div id="labSelector" style="display:none; margin:20px 0;">
+  <label for="labNumber">
+    <strong>Select SQL Practice Lab:</strong>
+  </label>
+
+  <select id="labNumber" onchange="loadSelectedLab()">
+    <option value="">Choose a lab</option>
+  </select>
+</div>
+
 
   <div id="premiumContent">
     <h2>SQL Practice Lab</h2>
@@ -135,6 +146,83 @@ let currentLab = null;
 const message = document.getElementById(
   'accessMessage'
 );
+  
+function populateLabSelector() {
+  const selector = document.getElementById('labNumber');
+
+  selector.innerHTML =
+    '<option value="">Choose a lab</option>';
+
+  for (let i = 1; i <= 150; i++) {
+    const option = document.createElement('option');
+
+    option.value = String(i);
+    option.textContent = `SQL Practice Lab ${i}`;
+
+    selector.appendChild(option);
+  }
+}
+
+async function loadSelectedLab() {
+  const number = document.getElementById('labNumber').value;
+  if (!number) return;
+
+  const { data: valid, error: sessionError } =
+    await client.rpc('is_active_session');
+
+  const { data: active, error: subscriptionError } =
+    await client.rpc('has_active_subscription');
+
+  if (
+    sessionError ||
+    subscriptionError ||
+    valid !== true ||
+    active !== true
+  ) {
+    document.getElementById('premiumContent')
+      .style.display = 'none';
+
+    document.getElementById('labSelector')
+      .style.display = 'none';
+
+    message.textContent =
+      'An active subscription is required.';
+    return;
+  }
+
+  const filename = String(number).padStart(3, '0');
+
+  const { data: file, error } = await client.storage
+    .from('premium-content')
+    .download(`premium-labs/lab-${filename}.json`);
+
+  if (error) {
+    message.textContent = 'Unable to load selected lab.';
+    return;
+  }
+
+  try {
+    currentLab = JSON.parse(await file.text());
+
+    document.getElementById('labTitle').textContent =
+      currentLab.title || 'SQL Practice Lab';
+
+    document.getElementById('labQuestion').textContent =
+      currentLab.question || '';
+
+    document.getElementById('sqlAnswer').value = '';
+    document.getElementById('resultMessage').textContent = '';
+    message.textContent = '';
+
+    document.getElementById('premiumContent')
+      .style.display = 'block';
+
+  } catch (err) {
+    console.error(err);
+    message.textContent = 'Unable to read the lab.';
+  }
+}
+
 
 async function loadPremiumLab() {
   const { data: userData, error: userError } =
@@ -189,6 +277,14 @@ async function loadPremiumLab() {
       .textContent = currentLab.question || '';
 
     message.textContent = '';
+    
+populateLabSelector();
+
+document.getElementById('labSelector')
+  .style.display = 'block';
+
+document.getElementById('labNumber').value = '1';
+
     document.getElementById('premiumContent')
       .style.display = 'block';
 
