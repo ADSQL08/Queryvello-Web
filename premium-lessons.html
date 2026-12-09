@@ -120,11 +120,34 @@ pre {
   <pre><code id="lessonExample"></code></pre>
 </div>
 
-    <div id="lessonContent">
-      <h2 id="lessonTitle"></h2>
-      <p id="lessonDescription"></p>
-      <pre><code id="lessonExample"></code></pre>
-    </div>
+<div id="lessonContent">
+  <h2 id="lessonTitle"></h2>
+
+  <h3>Introduction</h3>
+  <p id="lessonDescription"></p>
+
+  <h3>SQL Syntax</h3>
+  <pre><code id="lessonSyntax"></code></pre>
+
+  <h3>SQL Example</h3>
+  <pre><code id="lessonExample"></code></pre>
+
+  <h3>Explanation</h3>
+  <p id="lessonExplanation"></p>
+
+  <h3>Practice Question</h3>
+  <p id="lessonQuestion"></p>
+
+  <button type="button" onclick="toggleAnswer()">
+    Show / Hide Answer
+  </button>
+
+  <pre id="answerBox" style="display:none;">
+    <code id="lessonAnswer"></code>
+  </pre>
+</div>
+
+    
   </section>
 </main>
 
