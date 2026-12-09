@@ -170,7 +170,7 @@ async function loadPremiumLab() {
   const { data: file, error: downloadError } =
     await client.storage
       .from('premium-content')
-      .download('premium-labs/lab-01.json');
+      .download('premium-labs/lab-001.json');
 
   if (downloadError) {
     message.textContent =
