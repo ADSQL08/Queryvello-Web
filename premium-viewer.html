@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueryVello Premium Learning</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f8f6;
+      color: #10263a;
+    }
+    #status {
+      max-width: 700px;
+      margin: 80px auto;
+      padding: 25px;
+      text-align: center;
+    }
+    iframe {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      border: 0;
+    }
+    a { color: #087e74; }
+  </style>
+</head>
+<body>
+  <div id="status">Checking your QueryVello subscription...</div>
+  <iframe id="courseFrame" title="QueryVello Premium Course"></iframe>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const client = supabase.createClient(
+      'https://fvgxdzicmrjwmejwwclc.supabase.co',
+      'sb_publishable_Rpa0XFKTAHIAbROsXestKg_spdLwGe3'
+    );
+
+    const statusBox = document.getElementById('status');
+    const frame = document.getElementById('courseFrame');
+
+    async function openCourse() {
+      try {
+        const params = new URLSearchParams(location.search);
+        const course = params.get('course');
+
+        const paths = {
+          learning: 'original-pages/sql-learning-50.html',
+          labs: 'original-pages/premium-50-labs.html'
+        };
+
+        if (!Object.hasOwn(paths, course)) {
+          throw new Error('Invalid course selected.');
+        }
+
+        const { data: { user }, error: authError } =
+          await client.auth.getUser();
+
+        if (authError || !user) {
+          throw new Error('Please sign in to access premium content.');
+        }
+
+        const { data, error } = await client.storage
+          .from('premium-content')
+          .download(paths[course]);
+
+        if (error) {
+          throw new Error(
+            'Premium content is unavailable. Check your subscription and active session.'
+          );
+        }
+
+        const html = await data.text();
+
+        frame.srcdoc = html;
+        frame.style.display = 'block';
+        statusBox.style.display = 'none';
+
+      } catch (error) {
+        statusBox.textContent = error.message + ' ';
+
+        const link = document.createElement('a');
+        link.href = './login.html';
+        link.textContent = 'Return to student login';
+        statusBox.appendChild(link);
+      }
+    }
+
+    openCourse();
+  </script>
+</body>
+</html>
