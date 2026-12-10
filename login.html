@@ -426,5 +426,82 @@ async function testSqlFunction() {
 }
 
   </script>
+  
+<script>
+(() => {
+  const premiumArea = document.querySelector(
+    '#account div[style*="margin-top"]'
+  );
+
+  if (!premiumArea) return;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'primary';
+  button.textContent = 'Subscribe — ₹499/month (Test Mode)';
+  premiumArea.appendChild(button);
+
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    button.textContent = 'Preparing subscription...';
+
+    try {
+      const { data: sessionData } =
+        await authClient.auth.getSession();
+
+      if (!sessionData.session) {
+        throw new Error('Please sign in first.');
+      }
+
+      const { data, error } =
+        await authClient.functions.invoke(
+          'create-razorpay-subscription',
+          { body: {} }
+        );
+
+      if (error) {
+        let message = error.message;
+
+        if (error.context instanceof Response) {
+          try {
+            const details = await error.context.json();
+            message = details.error || message;
+          } catch (_) {}
+        }
+
+        throw new Error(message);
+      }
+
+      if (data?.status === 'already_active') {
+        alert('Your premium access is already active.');
+        return;
+      }
+
+      if (!data?.checkout_url) {
+        throw new Error('No payment link was returned.');
+      }
+
+      const url = new URL(data.checkout_url);
+
+      if (
+        url.protocol !== 'https:' ||
+        !['rzp.io', 'razorpay.com',
+          'www.razorpay.com'].includes(url.hostname)
+      ) {
+        throw new Error('Unexpected payment URL.');
+      }
+
+      window.location.assign(url.href);
+
+    } catch (error) {
+      alert('Subscription error: ' + error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent =
+        'Subscribe — ₹499/month (Test Mode)';
+    }
+  });
+})();
+</script>
 </body>
 </html>
