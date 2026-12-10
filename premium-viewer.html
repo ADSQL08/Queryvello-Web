@@ -72,9 +72,23 @@
           );
         }
 
-        const html = await data.text();
+        
+const html = (await data.text())
+  .replaceAll(
+    'href="./sql-learning-50.html"',
+    'target="_top" href="./premium-viewer.html?course=learning"'
+  )
+  .replaceAll(
+    'href="./premium-150-labs.html"',
+    'target="_top" href="./premium-viewer.html?course=labs"'
+  )
+  .replaceAll(
+    'href="./premium-50-labs.html"',
+    'target="_top" href="./premium-viewer.html?course=labs"'
+  );
 
-        frame.srcdoc = html;
+frame.srcdoc = html;
+
         frame.style.display = 'block';
         statusBox.style.display = 'none';
 
