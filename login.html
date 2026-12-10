@@ -122,6 +122,16 @@
         <p class="small-note">Your free SQL lessons remain available. Premium access and synced progress are not enabled yet.</p>
         <a class="inline-action" href="./lab.html">Go to 10 Free SQL Labs</a>
         <button type="button" id="logoutButton" class="primary">Sign Out</button>
+        
+<button
+  type="button"
+  id="testSqlFunctionBtn"
+  onclick="testSqlFunction()">
+  Test SQL Function
+</button>
+
+<p id="sqlFunctionTestResult"></p>
+
       </div>
       <div id="status" role="status" aria-live="polite" class="message" hidden></div>
     </section>
@@ -349,6 +359,57 @@ if (
       } catch (error) { showError(error); }
     }
     init();
+    
+async function testSqlFunction() {
+  const result = document.getElementById(
+    'sqlFunctionTestResult'
+  );
+
+  result.textContent = 'Testing...';
+
+  if (!authClient) {
+    result.textContent = 'Login client not available.';
+    return;
+  }
+
+  const { data: sessionData } =
+    await authClient.auth.getSession();
+
+  if (!sessionData.session) {
+    result.textContent = 'Please sign in first.';
+    return;
+  }
+
+  const { data, error } =
+    await authClient.functions.invoke(
+      'execute-sql-lab',
+      {
+        body: {
+          lab_number: 1,
+          sql: 'SELECT * FROM employees;'
+        }
+      }
+    );
+
+  if (error) {
+    const response = error.context;
+    let details = error.message;
+
+    if (response instanceof Response) {
+      details = await response.text();
+    }
+
+    result.textContent =
+      'Function test: ' +
+      (response?.status || 'Error') +
+      ' — ' + details;
+    return;
+  }
+
+  result.textContent =
+    'Function response: ' + JSON.stringify(data);
+}
+
   </script>
 </body>
 </html>
