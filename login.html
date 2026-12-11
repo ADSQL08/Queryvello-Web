@@ -503,5 +503,109 @@ async function testSqlFunction() {
   });
 })();
 </script>
+  
+<script>
+(() => {
+  const area = document.querySelector(
+    '#account div[style*="margin-top"]'
+  );
+
+  if (!area) return;
+
+  const cancelButton = document.createElement('button');
+  cancelButton.type = 'button';
+  cancelButton.className = 'inline-action';
+  cancelButton.textContent = 'Cancel Future Renewal';
+  cancelButton.style.cssText =
+    'display:block;margin-top:18px;color:#b42318;';
+  cancelButton.hidden = true;
+
+  area.appendChild(cancelButton);
+
+  // Show the button only to students with active access.
+  async function checkSubscription() {
+    try {
+      const { data: { session } } =
+        await authClient.auth.getSession();
+
+      if (!session) {
+        cancelButton.hidden = true;
+        return;
+      }
+
+      const { data: active, error } =
+        await authClient.rpc('has_active_subscription');
+
+      cancelButton.hidden = !!error || active !== true;
+    } catch {
+      cancelButton.hidden = true;
+    }
+  }
+
+  authClient.auth.onAuthStateChange(() => {
+    setTimeout(checkSubscription, 300);
+  });
+
+  checkSubscription();
+
+  cancelButton.addEventListener('click', async () => {
+    const confirmed = confirm(
+      'Cancel future monthly payments?\n\n' +
+      'Your current paid premium access will remain ' +
+      'available until its expiry date.\n\n' +
+      'Do you want to continue?'
+    );
+
+    if (!confirmed) return;
+
+    cancelButton.disabled = true;
+    cancelButton.textContent = 'Processing cancellation...';
+
+    try {
+      const { data, error } =
+        await authClient.functions.invoke(
+          'cancel-razorpay-subscription',
+          { body: {} }
+        );
+
+      if (error) {
+        let message = error.message;
+
+        if (error.context instanceof Response) {
+          try {
+            const details = await error.context.json();
+            message = details.error || message;
+          } catch (_) {}
+        }
+
+        throw new Error(message);
+      }
+
+      if (
+        data?.status === 'cancellation_scheduled' ||
+        data?.status === 'already_scheduled'
+      ) {
+        alert(
+          'Future renewal is cancelled or already scheduled ' +
+          'for cancellation.\n\n' +
+          'Your premium access remains valid until: ' +
+          (data.access_until || 'your paid period ends')
+        );
+
+        cancelButton.hidden = true;
+      } else {
+        throw new Error('Cancellation was not confirmed.');
+      }
+
+    } catch (error) {
+      alert('Cancellation error: ' + error.message);
+    } finally {
+      cancelButton.disabled = false;
+      cancelButton.textContent = 'Cancel Future Renewal';
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
