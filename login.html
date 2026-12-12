@@ -438,7 +438,7 @@ async function testSqlFunction() {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'primary';
-  button.textContent = 'Subscribe — ₹499/month (Test Mode)';
+  button.textContent = 'Subscribe — ₹499/month';
   premiumArea.appendChild(button);
 
   button.addEventListener('click', async () => {
@@ -498,7 +498,7 @@ async function testSqlFunction() {
     } finally {
       button.disabled = false;
       button.textContent =
-        'Subscribe — ₹499/month (Test Mode)';
+        'Subscribe — ₹499/month';
     }
   });
 })();
