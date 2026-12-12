@@ -433,7 +433,7 @@ async function testSqlFunction() {
   button.className = 'primary';
   button.textContent = 'Subscribe — ₹499/month';
   premiumArea.appendChild(button);
-
+  const checkoutTab = window.open('about:blank', '_blank');
   button.addEventListener('click', async () => {
     button.disabled = true;
     button.textContent = 'Preparing subscription...';
@@ -484,7 +484,11 @@ async function testSqlFunction() {
         throw new Error('Unexpected payment URL.');
       }
 
-      window.location.assign(url.href);
+      if (checkoutTab) {
+  checkoutTab.location.replace(url.href);
+} else {
+  window.location.assign(url.href);
+}
 
     } catch (error) {
       alert('Subscription error: ' + error.message);
