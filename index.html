@@ -362,7 +362,50 @@
   <a href="#courses">Explore SQL</a>
   <a href="./lab.html">Free Labs</a>
   <a href="#membership">Premium</a>
-  <a href="./login.html">Login / Register</a>
+  <a id="loginLink" href="./login.html">
+  Login / Register
+</a>
+
+<div class="account-menu" id="accountMenu" hidden>
+
+  <button
+    type="button"
+    class="account-avatar"
+    id="accountButton"
+    aria-label="Open account menu"
+    aria-expanded="false">
+    A
+  </button>
+
+  <div class="account-dropdown"
+       id="accountDropdown" hidden>
+
+    <strong>My Profile</strong>
+
+    <p id="accountEmail"></p>
+
+    <p id="membershipStatus">
+      Checking membership...
+    </p>
+
+    <a href="./premium-viewer.html?course=learning">
+      📚 My SQL Lessons
+    </a>
+
+    <a href="./premium-viewer.html?course=labs">
+      💻 Practice SQL Labs
+    </a>
+
+    <a href="./login.html?manage=1">
+      ⚙️ My Account & Subscription
+    </a>
+
+    <button type="button" id="profileLogout">
+      🚪 Log Out
+    </button>
+
+  </div>
+</div>
     </nav>
   </header>
 
