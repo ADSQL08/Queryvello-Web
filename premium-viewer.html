@@ -87,7 +87,14 @@ const html = (await data.text())
     'target="_top" href="./premium-viewer.html?course=labs"'
   );
 
-frame.srcdoc = html;
+if (course === 'learning') {
+  frame.srcdoc = html.replace(
+    /<footer\b[^>]*>[\s\S]*?<\/footer>/i,
+    '<footer class="footer">Queryvello · Learn SQL. Practice Queries. Master Interviews.</footer>'
+  );
+} else {
+  frame.srcdoc = html;
+}
 
         frame.style.display = 'block';
         statusBox.style.display = 'none';
