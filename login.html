@@ -659,7 +659,7 @@ async function testSqlFunction() {
         return;
       }
 
-      const { data: active, error } =
+      const { data: canCancel, error } =
         await authClient.rpc('can_cancel_recurring_subscription');
 
       cancelButton.hidden = !!error || canCancel !== true;
