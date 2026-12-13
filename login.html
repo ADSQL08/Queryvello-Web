@@ -341,7 +341,23 @@ if (
       );
       return;
     }
+// Automatically open premium lessons after successful login.
+if (
+  event === 'SIGNED_IN' &&
+  !recoveryMode &&
+  !originalRecoveryLink &&
+  !new URLSearchParams(window.location.search).has('manage')
+) {
+  const { data: isPremium, error: premiumError } =
+    await authClient.rpc('has_active_subscription');
 
+  if (!premiumError && isPremium === true) {
+    window.location.replace(
+      './premium-viewer.html?course=learning'
+    );
+    return;
+  }
+}
     console.log(
       'QueryVello single-session registration: Successful'
     );
