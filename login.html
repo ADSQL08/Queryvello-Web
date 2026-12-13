@@ -435,7 +435,8 @@ async function testSqlFunction() {
 }
 
   </script>
-  
+ <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
 <script>
 (() => {
   const premiumArea = document.querySelector(
@@ -447,75 +448,187 @@ async function testSqlFunction() {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'primary';
-  button.textContent = 'Subscribe — ₹499/month';
+  button.textContent = 'Buy 1 Month Premium — ₹499';
+
   premiumArea.appendChild(button);
-  const checkoutTab = window.open('about:blank', '_blank');
+
+  function resetButton() {
+    button.disabled = false;
+    button.textContent = 'Buy 1 Month Premium — ₹499';
+  }
+
+  async function getFunctionError(error) {
+    let message = error?.message || 'Something went wrong.';
+
+    if (error?.context instanceof Response) {
+      try {
+        const details = await error.context.json();
+        message = details.error || message;
+      } catch (_) {}
+    }
+
+    return message;
+  }
+
   button.addEventListener('click', async () => {
     button.disabled = true;
-    button.textContent = 'Preparing subscription...';
+    button.textContent = 'Preparing secure checkout...';
 
     try {
-      const { data: sessionData } =
+      // Check student login.
+      const { data: sessionData, error: sessionError } =
         await authClient.auth.getSession();
 
-      if (!sessionData.session) {
+      if (sessionError || !sessionData.session) {
         throw new Error('Please sign in first.');
       }
 
-      const { data, error } =
+      const student = sessionData.session.user;
+
+      // Create a one-time Razorpay order.
+      const { data: order, error: orderError } =
         await authClient.functions.invoke(
-          'create-razorpay-subscription',
+          'create-one-time-order',
           { body: {} }
         );
 
-      if (error) {
-        let message = error.message;
-
-        if (error.context instanceof Response) {
-          try {
-            const details = await error.context.json();
-            message = details.error || message;
-          } catch (_) {}
-        }
-
-        throw new Error(message);
+      if (orderError) {
+        throw new Error(await getFunctionError(orderError));
       }
 
-      if (data?.status === 'already_active') {
-        alert('Your premium access is already active.');
+      if (order?.status === 'already_active') {
+        alert(
+          'Your premium access is already active until:\n' +
+          order.access_until
+        );
+        resetButton();
         return;
       }
 
-      if (!data?.checkout_url) {
-        throw new Error('No payment link was returned.');
-      }
-
-      const url = new URL(data.checkout_url);
-
       if (
-        url.protocol !== 'https:' ||
-        !['rzp.io', 'razorpay.com',
-          'www.razorpay.com'].includes(url.hostname)
+        typeof order?.order_id !== 'string' ||
+        !order.order_id.startsWith('order_') ||
+        order.amount !== 49900 ||
+        order.currency !== 'INR' ||
+        typeof order.key_id !== 'string'
       ) {
-        throw new Error('Unexpected payment URL.');
+        throw new Error('Invalid payment order.');
       }
 
-      if (checkoutTab) {
-  checkoutTab.location.replace(url.href);
-} else {
-  window.location.assign(url.href);
-}
+      if (typeof window.Razorpay !== 'function') {
+        throw new Error('Razorpay Checkout could not load.');
+      }
+
+      // Open the Razorpay one-time payment checkout.
+      const checkout = new Razorpay({
+        key: order.key_id,
+        amount: order.amount,
+        currency: order.currency,
+        order_id: order.order_id,
+
+        name: 'QueryVello',
+        description: 'One month of premium access. No auto-renewal.',
+
+        prefill: {
+          email: student.email || ''
+        },
+
+        handler: async function (payment) {
+          button.textContent = 'Verifying payment...';
+
+          try {
+            if (
+              payment.razorpay_order_id !== order.order_id
+            ) {
+              throw new Error('Payment order mismatch.');
+            }
+
+            // Verify payment securely through Supabase.
+            const { data: verified, error: verifyError } =
+              await authClient.functions.invoke(
+                'verify-one-time-payment',
+                {
+                  body: {
+                    razorpay_order_id:
+                      payment.razorpay_order_id,
+
+                    razorpay_payment_id:
+                      payment.razorpay_payment_id,
+
+                    razorpay_signature:
+                      payment.razorpay_signature
+                  }
+                }
+              );
+
+            if (verifyError) {
+              throw new Error(
+                await getFunctionError(verifyError)
+              );
+            }
+
+            if (
+              !['paid', 'already_verified']
+                .includes(verified?.status)
+            ) {
+              throw new Error(
+                'Payment confirmation is pending.'
+              );
+            }
+
+            alert(
+              'Payment verified successfully!\n\n' +
+              'Your QueryVello premium access is active.'
+            );
+
+            window.location.href =
+              './premium-viewer.html?course=learning';
+
+          } catch (error) {
+            console.error('Payment verification:', error);
+
+            alert(
+              'Your payment was submitted, but instant ' +
+              'confirmation is pending.\n\n' +
+              'Please do not pay again. Check your ' +
+              'premium access shortly. If access remains ' +
+              'locked, contact QueryVello support.'
+            );
+          } finally {
+            resetButton();
+          }
+        },
+
+        modal: {
+          ondismiss: function () {
+            resetButton();
+          }
+        }
+      });
+
+      checkout.on('payment.failed', function () {
+        alert(
+          'Payment was not completed successfully.\n\n' +
+          'If money was deducted, please check the ' +
+          'payment status before trying again.'
+        );
+
+        resetButton();
+      });
+
+      checkout.open();
 
     } catch (error) {
-      alert('Subscription error: ' + error.message);
-    } finally {
-      button.disabled = false;
-      button.textContent =
-        'Subscribe — ₹499/month';
+      console.error('Checkout error:', error);
+
+      alert('Unable to open checkout: ' + error.message);
+
+      resetButton();
     }
   });
 })();
-</script>
+</script> 
+
   
 <script>
 (() => {
