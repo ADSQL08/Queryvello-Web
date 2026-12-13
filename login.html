@@ -662,7 +662,7 @@ async function testSqlFunction() {
       const { data: active, error } =
         await authClient.rpc('has_active_subscription');
 
-      cancelButton.hidden = !!error || active !== true;
+      cancelButton.hidden = !!error || canCancel !== true;
     } catch {
       cancelButton.hidden = true;
     }
