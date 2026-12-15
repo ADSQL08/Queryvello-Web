@@ -88,10 +88,61 @@ const html = (await data.text())
   );
 
 if (course === 'learning') {
+
+  frame.onload = () => {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+
+    doc.addEventListener('click', (event) => {
+      const button = event.target.closest('a, button');
+
+      if (!button) return;
+
+      const text = button.textContent
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!/stage\s*2.*100.*worked/i.test(text)) {
+        return;
+      }
+
+      // Locate the Stage 2 heading.
+      let target = [...doc.querySelectorAll(
+        'h1, h2, h3, h4'
+      )].find(element =>
+        /100.*worked.*quer|stage\s*2.*worked/i.test(
+          element.textContent
+        )
+      );
+
+      // Fallback: locate the Stage 2 section by ID.
+      if (!target) {
+        target = [...doc.querySelectorAll('[id]')]
+          .find(element =>
+            /^(stage[-_]?2|worked[-_]?stage|worked[-_]?queries)/i
+              .test(element.id)
+          );
+      }
+
+      if (!target) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+
+    }, true);
+  };
+
+  // Preserve the existing footer correction.
   frame.srcdoc = html.replace(
     /<footer\b[^>]*>[\s\S]*?<\/footer>/i,
     '<footer class="footer">Queryvello · Learn SQL. Practice Queries. Master Interviews.</footer>'
   );
+
 } else {
   frame.srcdoc = html;
 }
