@@ -91,6 +91,48 @@ if (course === 'learning') {
 
   frame.onload = () => {
     const doc = frame.contentDocument;
+    // Enable direct navigation to any SQL module.
+const navStyle = doc.createElement('style');
+
+navStyle.textContent = `
+  a.nav-module,
+  a.nav-module * {
+    pointer-events: auto !important;
+  }
+
+  a.nav-module {
+    cursor: pointer !important;
+    opacity: 1 !important;
+  }
+`;
+
+doc.head.appendChild(navStyle);
+
+// Handle clicks on the Course Contents sidebar.
+doc.addEventListener('click', (event) => {
+
+  const target = event.target;
+
+  const link =
+    target?.closest?.('a.nav-module[href^="#"]') ||
+    target?.parentElement?.closest?.('a.nav-module[href^="#"]');
+
+  if (!link) return;
+
+  const moduleId = link.getAttribute('href').slice(1);
+  const section = doc.getElementById(moduleId);
+
+  if (!section) return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  section.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+
+}, true);
     if (!doc) return;
 
     doc.addEventListener('click', (event) => {
