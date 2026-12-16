@@ -200,35 +200,7 @@
     $('forgotLink').addEventListener('click', () => showMode('forgot'));
     $('backLogin').addEventListener('click', () => showMode('login'));
 
-   let userClickedSignIn = false;
-
-$('loginForm').addEventListener('submit', async event => {
-  event.preventDefault();
-  clearStatus();
-  setBusy(true);
-
-  userClickedSignIn = true;
-
-  try {
-    const { data, error } =
-      await authClient.auth.signInWithPassword({
-        email: $('loginEmail').value.trim(),
-        password: $('loginPassword').value
-      });
-
-    if (error) throw error;
-
-    if (data.user) {
-      showAccount(data.user);
-    }
-
-  } catch (error) {
-    userClickedSignIn = false;
-    showError(error);
-  } finally {
-    setBusy(false);
-  }
-});
+    $('loginForm').addEventListener('submit', async event => {
       event.preventDefault(); clearStatus(); setBusy(true);
       try {
         const { data, error } = await authClient.auth.signInWithPassword({
@@ -369,26 +341,7 @@ if (
       );
       return;
     }
-// Redirect only after the student explicitly signs in.
-if (
-  event === 'SIGNED_IN' &&
-  userClickedSignIn &&
-  !recoveryMode &&
-  !originalRecoveryLink &&
-  !new URLSearchParams(window.location.search).has('manage')
-) {
-  userClickedSignIn = false;
-
-  const { data: isPremium, error: premiumError } =
-    await authClient.rpc('has_active_subscription');
-
-  if (!premiumError && isPremium === true) {
-    window.location.replace(
-      './premium-viewer.html?course=learning'
-    );
-    return;
-  }
-}
+// Automatically open premium lessons after successful login.
 if (
   event === 'SIGNED_IN' &&
   !recoveryMode &&
