@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,6 +40,75 @@
     const statusBox = document.getElementById('status');
     const frame = document.getElementById('courseFrame');
 
+    // This changes only the presentation and progress calculation for the
+    // SQL Learning Path. Original Supabase content and 150 premium labs stay untouched.
+    function adjustLearningCourse(page) {
+      const checks = [
+        'const theoryN=theoryDone.filter(Boolean).length,workedN=workedDone.filter(Boolean).length;',
+        'const count=arr.slice(m*total,(m+1)*total).filter(Boolean).length;',
+        "const kind=btn.dataset.kind,cur=Number(btn.dataset.index),max=kind==='theory'?50:100;"
+      ];
+      const cards = page.match(/<details class="course-card" data-kind="worked" data-index="\d+"/g) || [];
+      if (cards.length !== 100 || !checks.every(x => page.includes(x))) {
+        console.warn('QueryVello course format changed; original content preserved.');
+        return page;
+      }
+
+      // Keep the first five worked queries from each of ten modules.
+      // Preserve original data-index values so existing saved progress survives.
+      page = page.replace(
+        /<details class="course-card" data-kind="worked" data-index="(\d+)"[\s\S]*?<\/details>/g,
+        (card, value) => {
+          const n = Number(value);
+          return n % 10 >= 5 ? '' :
+            card.replace(/(<span class="card-num">)\d+(<\/span>)/,
+              (_, a, b) => a + String(Math.floor(n / 10) * 5 + n % 10 + 1).padStart(3, '0') + b);
+        }
+      );
+
+      // Labels and descriptions that belong only to the learning course.
+      for (const [from, to] of [
+        ['100 SQL queries in action', '50 SQL queries in action'],
+        ['100 real worked examples', '50 real worked examples'],
+        ['100 worked SQL queries', '50 worked SQL queries'],
+        ['100 guided SELECT queries', '50 guided SELECT queries'],
+        ['100 guided, runnable', '50 guided, runnable'],
+        ['Go to 100 Worked Queries', 'Go to 50 Worked Queries'],
+        ['100 SQL Worked Queries', '50 SQL Worked Queries'],
+        ['100 SQL worked queries', '50 SQL worked queries'],
+        ['Stage 2 · 100 Queries', 'Stage 2 · 50 Queries'],
+        ['100 worked queries next', '50 worked queries next'],
+        ['50 Lessons + 100 Worked Queries', '50 Lessons + 50 Worked Queries'],
+        ['₹499/month · Planned', '₹499 one-time · 1 month']
+      ]) page = page.replaceAll(from, to);
+
+      // Five sequentially numbered worked queries per module.
+      page = page.replace(/(WORKED MODULE )(\d{2})( · QUERIES )\d{3}–\d{3}/g,
+        (_, a, m, b) => a + m + b +
+          String(5 * Number(m) - 4).padStart(3, '0') + '–' +
+          String(5 * Number(m)).padStart(3, '0'));
+
+      page = page.replace('id="workedCount">0 / 100', 'id="workedCount">0 / 50')
+        .replace('id="allCount">0 / 150', 'id="allCount">0 / 100')
+        .replace('aria-valuemax="100" aria-valuenow="0" id="workedBarOuter"',
+                 'aria-valuemax="50" aria-valuenow="0" id="workedBarOuter"')
+        .replace('aria-valuemax="150" aria-valuenow="0" id="allBarOuter"',
+                 'aria-valuemax="100" aria-valuenow="0" id="allBarOuter"');
+
+      // Make live progress count only the 50 visible worked queries.
+      page = page.replace(checks[0],
+        'const theoryN=theoryDone.filter(Boolean).length,workedN=workedDone.filter((done,i)=>done&&i%10<5).length;')
+        .replace("[['theory',theoryN,50],['worked',workedN,100],['all',theoryN+workedN,150]]",
+                 "[['theory',theoryN,50],['worked',workedN,50],['all',theoryN+workedN,100]]")
+        .replace(/const count=arr\.slice\(m\*total,\(m\+1\)\*total\)\.filter\(Boolean\)\.length;\s*const state=stage\(count,total\),text=state\+' · '\+count\+'\/'\+total;/,
+                 "const size=kind==='worked'?5:total; const count=arr.slice(m*total,m*total+size).filter(Boolean).length; const state=stage(count,size),text=state+' · '+count+'/'+size;")
+        .replace(checks[2], checks[2] + " const nextIndex=kind==='worked'&&cur%10===4?cur+6:cur+1;")
+        .replace('if(cur+1>=max)', 'if(nextIndex>=max)')
+        .replace("?'lesson-'+(cur+2):'query-'+(cur+2)",
+                 "?'lesson-'+(nextIndex+1):'query-'+(nextIndex+1)");
+      return page;
+    }
+
     async function openCourse() {
       try {
         const params = new URLSearchParams(location.search);
@@ -72,122 +140,64 @@
           );
         }
 
-        
-const html = (await data.text())
-  .replaceAll(
-    'href="./sql-learning-50.html"',
-    'target="_top" href="./premium-viewer.html?course=learning"'
-  )
-  .replaceAll(
-    'href="./premium-150-labs.html"',
-    'target="_top" href="./premium-viewer.html?course=labs"'
-  )
-  .replaceAll(
-    'href="./premium-50-labs.html"',
-    'target="_top" href="./premium-viewer.html?course=labs"'
-  );
-
-if (course === 'learning') {
-
-  frame.onload = () => {
-    const doc = frame.contentDocument;
-    // Enable direct navigation to any SQL module.
-const navStyle = doc.createElement('style');
-
-navStyle.textContent = `
-  a.nav-module,
-  a.nav-module * {
-    pointer-events: auto !important;
-  }
-
-  a.nav-module {
-    cursor: pointer !important;
-    opacity: 1 !important;
-  }
-`;
-
-doc.head.appendChild(navStyle);
-
-// Handle clicks on the Course Contents sidebar.
-doc.addEventListener('click', (event) => {
-
-  const target = event.target;
-
-  const link =
-    target?.closest?.('a.nav-module[href^="#"]') ||
-    target?.parentElement?.closest?.('a.nav-module[href^="#"]');
-
-  if (!link) return;
-
-  const moduleId = link.getAttribute('href').slice(1);
-  const section = doc.getElementById(moduleId);
-
-  if (!section) return;
-
-  event.preventDefault();
-  event.stopImmediatePropagation();
-
-  section.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
-
-}, true);
-    if (!doc) return;
-
-    doc.addEventListener('click', (event) => {
-      const button = event.target.closest('a, button');
-
-      if (!button) return;
-
-      const text = button.textContent
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      if (!/stage\s*2.*100.*worked/i.test(text)) {
-        return;
-      }
-
-      // Locate the Stage 2 heading.
-      let target = [...doc.querySelectorAll(
-        'h1, h2, h3, h4'
-      )].find(element =>
-        /100.*worked.*quer|stage\s*2.*worked/i.test(
-          element.textContent
-        )
-      );
-
-      // Fallback: locate the Stage 2 section by ID.
-      if (!target) {
-        target = [...doc.querySelectorAll('[id]')]
-          .find(element =>
-            /^(stage[-_]?2|worked[-_]?stage|worked[-_]?queries)/i
-              .test(element.id)
+        const html = (await data.text())
+          .replaceAll(
+            'href="./sql-learning-50.html"',
+            'target="_top" href="./premium-viewer.html?course=learning"'
+          )
+          .replaceAll(
+            'href="./premium-150-labs.html"',
+            'target="_top" href="./premium-viewer.html?course=labs"'
+          )
+          .replaceAll(
+            'href="./premium-50-labs.html"',
+            'target="_top" href="./premium-viewer.html?course=labs"'
           );
-      }
 
-      if (!target) return;
+        if (course === 'learning') {
+          frame.onload = () => {
+            const doc = frame.contentDocument;
+            if (!doc) return;
 
-      event.preventDefault();
-      event.stopImmediatePropagation();
+            // Preserve clickable module navigation.
+            const navStyle = doc.createElement('style');
+            navStyle.textContent = `
+              a.nav-module, a.nav-module * { pointer-events: auto !important; }
+              a.nav-module { cursor: pointer !important; opacity: 1 !important; }
+            `;
+            doc.head.appendChild(navStyle);
 
-      target.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+            doc.addEventListener('click', (event) => {
+              const link = event.target.closest?.('a.nav-module[href^="#"]');
+              if (!link) return;
+              const section = doc.getElementById(link.getAttribute('href').slice(1));
+              if (!section) return;
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, true);
 
-    }, true);
-  };
+            // Preserve Stage 2 direct jump with the new 50-query wording.
+            doc.addEventListener('click', (event) => {
+              const button = event.target.closest?.('a, button');
+              if (!button) return;
+              const label = button.textContent.replace(/\s+/g, ' ').trim();
+              if (!/stage\s*2.*50.*worked/i.test(label)) return;
+              const target = doc.getElementById('stage-worked');
+              if (!target) return;
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, true);
+          };
 
-  // Preserve the existing footer correction.
-  frame.srcdoc = html.replace(
-    /<footer\b[^>]*>[\s\S]*?<\/footer>/i,
-    '<footer class="footer">Queryvello · Learn SQL. Practice Queries. Master Interviews.</footer>'
-  );
-
-} else {
-  frame.srcdoc = html;
-}
+          frame.srcdoc = adjustLearningCourse(html).replace(
+            /<footer\b[^>]*>[\s\S]*?<\/footer>/i,
+            '<footer class="footer">Queryvello · Learn SQL. Practice Queries. Master Interviews.</footer>'
+          );
+        } else {
+          frame.srcdoc = html;
+        }
 
         frame.style.display = 'block';
         statusBox.style.display = 'none';
